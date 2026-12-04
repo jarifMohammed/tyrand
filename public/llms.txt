@@ -21,8 +21,7 @@ Tyrand is a premier Helsinki-based software engineering agency specializing in d
 ## Client Case Studies (Crawlable Deep Dives)
 - All Case Studies Index: https://tyrand.dev/case-studies
 - Muse Gala (https://musegala.com.au/) — Peer-to-peer luxury fashion rental marketplace in Australia solving 4-day/8-day booking concurrency, cleaning/transit buffers, and lender split payouts: https://tyrand.dev/case-studies/muse-gala
-- Vendo Food / Vendopos (https://vendofood.com/) — Food-service cloud POS and back-office ecosystem unifying live order ingestion, dynamic menu configuration, and delivery telemetry: https://tyrand.dev/case-studies/vendo-food
-- Scuba Life (http://scubalife.net/) — Southern California scuba certification, Catalina Island charter packaging, and multi-stage cohort booking platform: https://tyrand.dev/case-studies/scuba-life
+- Scuba Life (https://www.scubalife.net/) — Southern California scuba certification, Catalina Island charter packaging, and multi-stage cohort booking platform: https://tyrand.dev/case-studies/scuba-life
 - The Social Chamber (https://www.thesocialchamber.com/) — 24/7 Chinatown Singapore themed private lounge with conflict-free hourly slot reservations and smart-access automation: https://tyrand.dev/case-studies/the-social-chamber
 - SecondSight (https://secondsight.tech/) — UAE PDPL-compliant, zero-data-retention AI scenario planning and boardroom intelligence platform: https://tyrand.dev/case-studies/secondsight
 - sktchLABS (https://sktchlabs.com/) — Privacy-first generative AI photo-to-coloring-book platform with automated print-on-demand prep and permanent photo purging: https://tyrand.dev/case-studies/sktchlabs

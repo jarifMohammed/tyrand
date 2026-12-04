@@ -14,6 +14,7 @@ const nextConfig = {
 
   images: {
     dangerouslyAllowSVG: true,
+    contentDispositionType: "inline",
     // Use modern formats
     formats: ['image/avif', 'image/webp'],
     // Optimize device sizes for responsive images
@@ -33,14 +34,6 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "placehold.co",
-      },
-      {
-        protocol: "https",
-        hostname: "musegala.com.au",
-      },
-      {
-        protocol: "https",
-        hostname: "vendofood.com",
       },
     ],
   },

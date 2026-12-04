@@ -29,25 +29,26 @@ function ProjectImage({
   const y = useTransform(scrollYProgress, [0, 1], [16, -16]);
 
   return (
-    <div ref={ref} className="relative overflow-hidden border border-neutral-800">
+    <div ref={ref} className="relative overflow-hidden border border-neutral-800 bg-neutral-950">
       <motion.div style={{ y }}>
         <Image
           src={src}
           alt={alt}
-          width={700}
-          height={423}
-          className="h-[260px] w-full scale-110 object-cover opacity-55 sm:h-[320px] md:h-[360px]"
+          width={1280}
+          height={800}
+          className="h-[260px] w-full scale-[1.03] object-cover object-top sm:h-[320px] md:h-[360px]"
         />
       </motion.div>
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/30" />
-      <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
-        <div className="flex h-14 items-center border border-neutral-700/80 bg-neutral-950/90 px-4 py-2 backdrop-blur-md">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+      <div className="absolute bottom-4 left-4 flex items-center gap-3">
+        <div className="flex h-12 items-center border border-neutral-700/80 bg-neutral-950/90 px-3.5 py-2 backdrop-blur-md">
           <Image
             src={logo}
             alt={`${clientName} logo`}
             width={130}
             height={44}
-            className="max-h-9 w-auto object-contain"
+            unoptimized={logo.endsWith(".svg")}
+            className="max-h-8 w-auto object-contain"
           />
         </div>
       </div>
@@ -76,7 +77,7 @@ export default function OurWorks() {
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex border border-neutral-800 bg-neutral-900 px-4 py-3">
               <p className="text-base text-white sm:text-xl">
-                9 Featured Client Engagements &amp; Case Studies
+                8 Featured Client Engagements &amp; Case Studies
               </p>
             </div>
 

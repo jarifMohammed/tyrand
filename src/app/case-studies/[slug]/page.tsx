@@ -230,6 +230,7 @@ export default function CaseStudyDetailPage({
                       width={120}
                       height={48}
                       priority
+                      unoptimized={study.logo.endsWith(".svg")}
                       className="max-h-10 w-auto object-contain"
                     />
                   </div>
@@ -285,6 +286,18 @@ export default function CaseStudyDetailPage({
                   {study.tagline}
                 </p>
               </FadeIn>
+
+              {/* Live Website First-Page Preview */}
+              <div className="mt-8 overflow-hidden border border-neutral-800 bg-neutral-950">
+                <Image
+                  src={study.heroImage}
+                  alt={`${study.clientName} website first-page preview`}
+                  width={1280}
+                  height={800}
+                  priority
+                  className="h-auto w-full object-cover object-top"
+                />
+              </div>
 
               {/* AEO Executive Answer Box ("At a Glance / TL;DR") */}
               <div
@@ -515,7 +528,7 @@ export default function CaseStudyDetailPage({
                 className="inline-flex items-center gap-2 text-sm font-medium text-neutral-300 transition hover:text-lime-400"
               >
                 <ArrowLeft className="h-4 w-4" />
-                View All 9 Case Studies
+                View All 8 Case Studies
               </Link>
             </div>
 

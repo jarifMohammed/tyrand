@@ -153,8 +153,6 @@ export default function RootLayout({
         {/* DNS Prefetch / Preconnect for external resources */}
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-        <link rel="dns-prefetch" href="https://musegala.com.au" />
-        <link rel="dns-prefetch" href="https://vendofood.com" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* Google Analytics & Tag Manager preconnect / dns-prefetch */}

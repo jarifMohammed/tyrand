@@ -10,7 +10,7 @@ import FadeIn from "@/app/_components/motion/FadeIn";
 export const metadata: Metadata = {
   title: "Case Studies | Tyrand — Real-World Software, AI & SaaS Engineering",
   description:
-    "Explore 9 technical and commercial case studies from Tyrand's client portfolio: Muse Gala, Vendo Food, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.",
+    "Explore 8 technical and commercial case studies from Tyrand's client portfolio: Muse Gala, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.",
   keywords: [
     "software engineering case studies",
     "AI platform case studies",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Client Case Studies | Tyrand — Deep Tech Software Agency",
     description:
-      "How Tyrand architects high-concurrency marketplaces, zero-retention enterprise AI, POS logistics, and biotech platforms across 9 global engagements.",
+      "How Tyrand architects high-concurrency marketplaces, zero-retention enterprise AI, booking systems, and biotech platforms across 8 global engagements.",
     url: "https://tyrand.dev/case-studies",
     type: "website",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Client Case Studies | Tyrand",
     description:
-      "9 technical & business case studies across AI, E-Commerce, POS, Hospitality, Biotech & Manufacturing.",
+      "8 technical & business case studies across AI, E-Commerce, Booking, Hospitality, Biotech & Manufacturing.",
     images: ["/image/tyrand_logo.jpeg"],
   },
 };
@@ -63,7 +63,7 @@ const indexFaqs = [
   {
     question: "What types of software projects does Tyrand deliver in its client case studies?",
     answer:
-      "Tyrand engineers custom peer-to-peer rental marketplaces (Muse Gala), cloud POS and delivery ecosystems (Vendo Food), multi-stage cohort and hourly space booking platforms (Scuba Life, The Social Chamber), zero-retention enterprise AI strategy systems (SecondSight), privacy-first generative AI media pipelines (sktchLABS), hyperlocal service directories (Instrufix), and biotech/industrial portals (Vivtex, Bailun Bio).",
+      "Tyrand engineers custom peer-to-peer rental marketplaces (Muse Gala), multi-stage cohort and hourly space booking platforms (Scuba Life, The Social Chamber), zero-retention enterprise AI strategy systems (SecondSight), privacy-first generative AI media pipelines (sktchLABS), hyperlocal service directories (Instrufix), and biotech/industrial portals (Vivtex, Bailun Bio).",
   },
   {
     question: "How does Tyrand balance engineering depth with measurable commercial ROI?",
@@ -86,7 +86,7 @@ const collectionJsonLd = {
       url: "https://tyrand.dev/case-studies",
       name: "Tyrand Client Case Studies",
       description:
-        "Detailed engineering and business case studies covering 9 client platforms across AI, SaaS, E-Commerce, Hospitality, Biotech, and Industrial Manufacturing.",
+        "Detailed engineering and business case studies covering 8 client platforms across AI, SaaS, E-Commerce, Hospitality, Biotech, and Industrial Manufacturing.",
       isPartOf: { "@id": "https://tyrand.dev/#website" },
       publisher: {
         "@type": "Organization",

@@ -10,16 +10,11 @@ const brands = [
   {
     name: "Muse gala",
     url: "https://musegala.com.au/",
-    logo: "https://musegala.com.au/logo.svg",
-  },
-  {
-    name: "vendo food",
-    url: "https://vendofood.com/",
-    logo: "https://vendofood.com/images/logo.svg",
+    logo: "/image/musegala.svg",
   },
   {
     name: "scuba life",
-    url: "http://scubalife.net/",
+    url: "https://www.scubalife.net/",
     logo: "/image/scubalife.avif",
   },
   {
@@ -95,15 +90,16 @@ export default function TrustedCompanies() {
                   className="flex flex-col items-center justify-center gap-4 transition-transform duration-300 hover:scale-105"
                 >
                   {brand.logo && (
-                    <Image
-                      src={brand.logo} 
-                      alt={`${brand.name} logo`} 
-                      width={200}
-                      height={80}
-                      className="h-20 w-auto object-contain max-w-[200px]"
-                      loading="lazy"
-                      quality={60}
-                    />
+                      <Image
+                        src={brand.logo}
+                        alt={`${brand.name} logo`}
+                        width={200}
+                        height={80}
+                        unoptimized={brand.logo.endsWith(".svg")}
+                        className="h-20 w-auto object-contain max-w-[200px]"
+                        loading="lazy"
+                        quality={60}
+                      />
                   )}
                   <span className="text-xs font-semibold text-neutral-300 whitespace-nowrap tracking-[0.14em] uppercase">
                     {brand.name}

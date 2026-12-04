@@ -38,7 +38,7 @@ export default function CaseStudiesList() {
               Verified Client Architectures ({filtered.length})
             </p>
             <h2 className="mt-1 font-heading text-2xl font-normal tracking-tight text-white sm:text-3xl">
-              Real Problems Solved Across 9 Industries
+              Real Problems Solved Across 8 Industries
             </h2>
           </div>
 
@@ -80,6 +80,7 @@ export default function CaseStudiesList() {
                           alt={`${study.clientName} logo`}
                           width={96}
                           height={40}
+                          unoptimized={study.logo.endsWith(".svg")}
                           className="max-h-8 w-auto object-contain"
                         />
                       </div>

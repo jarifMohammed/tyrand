@@ -8,7 +8,7 @@ import { caseStudies } from "@/data/caseStudies";
 export const metadata: Metadata = {
   title: "Our Work & Portfolio | Tyrand — Client Case Studies & Architectures",
   description:
-    "Browse Tyrand's portfolio and client case studies: Muse Gala, Vendo Food, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.",
+    "Browse Tyrand's portfolio and client case studies: Muse Gala, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.",
   keywords: [
     "software portfolio",
     "case studies",
@@ -37,14 +37,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Our Work | Tyrand — Portfolio & Client Case Studies",
     description:
-      "9 real-world software, AI, marketplace, POS, and biotech engagements engineered for scale and measurable ROI.",
+      "8 real-world software, AI, marketplace, hospitality, and biotech engagements engineered for scale and measurable ROI.",
     url: "https://tyrand.dev/protfolio",
     type: "website",
   },
   twitter: {
     title: "Our Work | Tyrand — Portfolio & Client Case Studies",
     description:
-      "9 real-world software, AI, marketplace, POS, and biotech engagements engineered for scale and measurable ROI.",
+      "8 real-world software, AI, marketplace, hospitality, and biotech engagements engineered for scale and measurable ROI.",
   },
 };
 

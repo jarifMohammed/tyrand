@@ -55,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Australia",
     website: "https://musegala.com.au/",
     logo: "/image/musegala.svg",
-    heroImage: "/image/work4.webp",
+    heroImage: "/image/works/muse-gala.webp",
     tagline:
       "Eliminating double-booking race conditions and scaling Australia's premier peer-to-peer designer dress hire network.",
     tldr:
@@ -158,130 +158,17 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
-    slug: "vendo-food",
-    order: 2,
-    clientName: "Vendo Food",
-    title: "Unified Cloud POS, Menu Configuration & Real-Time Delivery Telemetry (Vendopos)",
-    category: "Food-Service POS & Fulfillment SaaS",
-    industrySlug: "saas",
-    industryLabel: "POS & Food-Tech SaaS",
-    region: "Global Food Retail",
-    website: "https://vendofood.com/",
-    logo: "https://vendofood.com/images/logo.svg",
-    heroImage: "/image/work3.webp",
-    tagline:
-      "Connecting back-office menu control, live POS order ingestion, and driver shipment tracking in a single low-latency ecosystem.",
-    tldr:
-      "Food businesses lose margin when POS terminals, online menus, suppliers, and delivery drivers operate in disconnected silos. The Vendo Food (Vendopos) architecture unifies order management, real-time catalog configuration, and shipment telemetry into one resilient back-office and point-of-sale portal.",
-    problemSolved:
-      "Fragmented restaurant and food-retail stacks cause stale menu prices, dropped kitchen tickets, and zero visibility once an order leaves the counter for delivery.",
-    businessContext:
-      "Vendo Food powers food merchants through the Vendopos platform—a dedicated digital back-office and point-of-sale ecosystem covering live order management, product and menu configuration, shipment and logistics tracking, and role-based driver/supplier/admin access.",
-    challengeTitle: "Solving Latency and State Drift Across Kitchens, Menus & Fleets",
-    challenges: [
-      "Menu updates—modifiers, combo rules, out-of-stock toggles, and regional pricing—had to propagate instantly to live POS and ordering endpoints without requiring terminal reboots.",
-      "High-volume rush periods create bursty order queues where a single dropped webhook or duplicate ticket disrupts kitchen throughput.",
-      "Operators needed unified visibility across store fulfillment, supplier replenishment, and last-mile driver shipment states from a single control plane.",
-      "Multi-role teams (admins, store managers, suppliers, drivers) required strict permission boundaries without slowing down fast counter checkouts.",
-    ],
-    solutionTitle: "Event-Driven POS Core & Real-Time Logistics Control Plane",
-    solutions: [
-      "Architected an idempotent order-ingestion pipeline that guarantees exactly-once ticket processing even over unstable restaurant Wi-Fi or cellular failover.",
-      "Built a dynamic catalog and menu-configuration engine supporting nested modifiers, instant 86'd item propagation, and tax/pricing rules.",
-      "Integrated live shipment and fulfillment state machines linking kitchen prep milestones to driver dispatch and customer delivery tracking.",
-      "Implemented role-based access control (RBAC) separating merchant back-office settings, supplier portals, and driver views cleanly.",
-    ],
-    architectureModules: [
-      {
-        layer: "Order Ingestion & Queueing",
-        description:
-          "Idempotent event bus syncing counter POS, online orders, and kitchen display states in sub-second real time.",
-      },
-      {
-        layer: "Dynamic Menu & Catalog Engine",
-        description:
-          "Hierarchical product, category, and modifier schemas with instant cache invalidation across active terminals.",
-      },
-      {
-        layer: "Shipment & Driver Telemetry",
-        description:
-          "Real-time dispatch status tracking connecting kitchen handoff, driver routes, and proof-of-delivery updates.",
-      },
-      {
-        layer: "Multi-Role Back-Office Security",
-        description:
-          "Scoped JWT/session authentication for store admins, suppliers, and drivers with full audit logging.",
-      },
-    ],
-    techStack: [
-      "React / Next.js",
-      "Node.js",
-      "WebSockets",
-      "PostgreSQL",
-      "Redis Pub/Sub",
-      "RBAC Auth",
-      "Cloud Infrastructure",
-    ],
-    outcomes: [
-      {
-        label: "Catalog Sync",
-        value: "Real-Time",
-        detail: "Price, stock, and menu changes propagate across ordering channels in under a second.",
-      },
-      {
-        label: "Order Reliability",
-        value: "Idempotent",
-        detail: "Zero duplicate kitchen tickets or lost orders during peak mealtime traffic spikes.",
-      },
-      {
-        label: "Operational Visibility",
-        value: "End-to-End",
-        detail: "Single back-office view spans menu config, active orders, suppliers, and delivery tracking.",
-      },
-    ],
-    salesTakeaway:
-      "Every minute a food business spends reconciling mismatched menus or chasing driver status is lost margin. Custom cloud POS architecture turns fragmented tools into a single profit-protecting operating system.",
-    keywords: [
-      "Vendo Food case study",
-      "Vendopos platform",
-      "cloud POS software development",
-      "food order management system",
-      "delivery logistics tracking SaaS",
-    ],
-    metaTitle: "Vendo Food (Vendopos) Case Study — Cloud POS & Order Logistics | Tyrand",
-    metaDescription:
-      "Explore how a unified POS and back-office platform like Vendo Food (Vendopos) streamlines real-time food order management, menu configuration, and delivery tracking.",
-    publishedAt: "2026-10-15",
-    faqs: [
-      {
-        question: "What core workflows does a unified POS platform like Vendo Food solve?",
-        answer:
-          "It eliminates the disconnect between counter sales, online menus, and delivery logistics by combining real-time order processing, centralized product/menu configuration, and live shipment tracking in one back-office ecosystem.",
-      },
-      {
-        question: "How do cloud POS systems stay reliable during peak rush hours or spotty Wi-Fi?",
-        answer:
-          "By using idempotent order keys, optimistic local state persistence, and event-driven queues that automatically reconcile reconnected terminals without duplicating or dropping active kitchen tickets.",
-      },
-      {
-        question: "Can Tyrand build custom POS and multi-vendor food logistics platforms?",
-        answer:
-          "Yes. Tyrand specializes in custom CRM, POS, and logistics software—integrating kitchen displays, payment terminals, inventory rules, and driver dispatch portals tailored to your exact operations.",
-      },
-    ],
-  },
-  {
     slug: "scuba-life",
-    order: 3,
+    order: 2,
     clientName: "Scuba Life",
     title: "Multi-Stage Certification, Trip Packaging & Cohort Booking Platform",
     category: "Adventure Tourism & Training Scheduling",
     industrySlug: "saas",
     industryLabel: "Booking & Experience Commerce",
     region: "Los Angeles & Southern California, USA",
-    website: "http://scubalife.net/",
+    website: "https://www.scubalife.net/",
     logo: "/image/scubalife.avif",
-    heroImage: "/image/work2.webp",
+    heroImage: "/image/works/scuba-life.webp",
     tagline:
       "Automating complex scuba course prerequisites, Catalina Island charters, and community dive scheduling across Southern California.",
     tldr:
@@ -384,7 +271,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "the-social-chamber",
-    order: 4,
+    order: 3,
     clientName: "The Social Chamber",
     title: "24/7 Hourly Private Lounge Reservation & Unmanned Access Architecture",
     category: "Hospitality Tech & Smart-Space Booking",
@@ -393,7 +280,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Chinatown, Singapore",
     website: "https://www.thesocialchamber.com/",
     logo: "/image/thesocialchamber.avif",
-    heroImage: "/image/work4.webp",
+    heroImage: "/image/works/the-social-chamber.webp",
     tagline:
       "Powering round-the-clock hourly room bookings for Singapore's themed private entertainment and co-working suites.",
     tldr:
@@ -496,7 +383,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "secondsight",
-    order: 5,
+    order: 4,
     clientName: "SecondSight",
     title: "Zero-Data-Retention AI Scenario Planning & Boardroom Intelligence Platform",
     category: "Enterprise AI & Strategic Intelligence SaaS",
@@ -505,7 +392,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Ajman Free Zone, UAE / GCC",
     website: "https://secondsight.tech/",
     logo: "/image/secondsigt.webp",
-    heroImage: "/image/work2.webp",
+    heroImage: "/image/works/secondsight.webp",
     tagline:
       "Replacing brittle executive spreadsheets with UAE PDPL-compliant LLM simulation engines that stress-test corporate strategy.",
     tldr:
@@ -608,7 +495,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "sktchlabs",
-    order: 6,
+    order: 5,
     clientName: "sktchLABS",
     title: "Privacy-First AI Photo-to-Coloring-Book Pipeline & Print-on-Demand Engine",
     category: "Generative AI Media & Print Fulfillment",
@@ -617,7 +504,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Global Consumer Web",
     website: "https://sktchlabs.com/",
     logo: "/image/sketchlabs.webp",
-    heroImage: "/image/work3.webp",
+    heroImage: "/image/works/sktchlabs.webp",
     tagline:
       "Turning cherished family and pet photos into bold, crayon-ready coloring books and print deliverables with automatic data purging.",
     tldr:
@@ -720,7 +607,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "instrufix",
-    order: 7,
+    order: 6,
     clientName: "Instrufix",
     title: "Hyperlocal Musical Instrument Repair Marketplace & Luthier Discovery Engine",
     category: "Specialty Service Directory & Marketplace",
@@ -729,7 +616,7 @@ export const caseStudies: CaseStudy[] = [
     region: "San Francisco Bay Area & Nationwide, USA",
     website: "https://instrufix.com/",
     logo: "/image/instrufix-1.webp",
-    heroImage: "/image/work4.webp",
+    heroImage: "/image/works/instrufix.webp",
     tagline:
       "Bridging the discovery gap between musicians and master luthiers, piano technicians, and wind/brass repair shops.",
     tldr:
@@ -832,7 +719,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "vivtex",
-    order: 8,
+    order: 7,
     clientName: "Vivtex",
     title: "Institutional Biotech Digital Platform for MIT-Spinout Oral Biologics (GI-ORIS™)",
     category: "Biotech, Deep-Tech & Pharma Partner Platform",
@@ -841,7 +728,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Cambridge, Massachusetts, USA",
     website: "https://vivtex.com/",
     logo: "/image/vivtex.webp",
-    heroImage: "/image/work2.webp",
+    heroImage: "/image/works/vivtex.webp",
     tagline:
       "Translating MIT-born robotic tissue screening and AI drug delivery science into an institutional-grade pharma partnership platform.",
     tldr:
@@ -944,7 +831,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "bailun-bio",
-    order: 9,
+    order: 8,
     clientName: "Bailun Bio",
     title: "Global Bioreactor Catalog, GMP Spec Architecture & B2B Turnkey Inquiry Portal",
     category: "Industrial Bioprocess & GMP Engineering Portal",
@@ -953,7 +840,7 @@ export const caseStudies: CaseStudy[] = [
     region: "Shanghai & Jiangsu, China / Global Export",
     website: "https://bailunbio.cn/",
     logo: "/image/bailun.png",
-    heroImage: "/image/work3.webp",
+    heroImage: "/image/works/bailun-bio.webp",
     tagline:
       "Scaling international B2B specification discovery from 0.1L benchtop glass bioreactors to 400KL industrial GMP fermenters.",
     tldr:
