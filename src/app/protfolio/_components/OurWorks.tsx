@@ -1,128 +1,201 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { caseStudies } from "@/data/caseStudies";
 import FadeIn from "../../_components/motion/FadeIn";
 import StaggerContainer from "../../_components/motion/StaggerContainer";
 import StaggerItem from "../../_components/motion/StaggerItem";
 
-const projects = [
-  {
-    category: "E-Commerce Platform for Fashion Hub",
-    title: "Chic Boutique",
-    website: "https://www.chicboutique.com",
-    description:
-      "We developed a visually stunning and user-friendly e-commerce platform for Chic Boutique. The platform featured seamless product browsing, secure payment integration, and personalized recommendations, resulting in increased online sales and customer satisfaction.",
-    image: "/image/work4.webp",
-  },
-  {
-    category: "Mobile App for Food Delivery Service",
-    title: "HungryBites",
-    website: "https://www.hungrybites.com",
-    description:
-      "HungryBites approached us to create a mobile app that streamlined their food delivery service. The app included features like real-time order tracking, easy menu customization, and secure payment options.",
-    image: "/image/work3.webp",
-  },
-];
-
-function ProjectImage({ src, alt }: { src: string; alt: string }) {
+function ProjectImage({
+  src,
+  alt,
+  logo,
+  clientName,
+}: {
+  src: string;
+  alt: string;
+  logo: string;
+  clientName: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [20, -20]);
+  const y = useTransform(scrollYProgress, [0, 1], [16, -16]);
 
   return (
-    <div ref={ref} className="overflow-hidden">
+    <div ref={ref} className="relative overflow-hidden border border-neutral-800">
       <motion.div style={{ y }}>
         <Image
           src={src}
           alt={alt}
           width={700}
           height={423}
-          className="h-[300px] w-full object-cover scale-110 sm:h-[380px] md:h-[480px]"
+          className="h-[260px] w-full scale-110 object-cover opacity-55 sm:h-[320px] md:h-[360px]"
         />
       </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/30" />
+      <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-4">
+        <div className="flex h-14 items-center border border-neutral-700/80 bg-neutral-950/90 px-4 py-2 backdrop-blur-md">
+          <Image
+            src={logo}
+            alt={`${clientName} logo`}
+            width={130}
+            height={44}
+            className="max-h-9 w-auto object-contain"
+          />
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function OurWorks() {
   return (
-    <section className="border border-neutral-800 pt-16 sm:pt-20 md:pt-28">
+    <section className="mx-4 border border-neutral-800 pt-16 sm:mx-6 sm:pt-20 md:mx-10 md:pt-28 lg:mx-20 xl:mx-36">
       {/* Heading */}
       <div className="px-4 sm:px-6 md:px-12">
         <FadeIn>
           <div className="max-w-4xl space-y-4">
-            <h2 className="font-heading font-normal text-3xl tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h1 className="font-heading text-3xl font-normal tracking-tight text-white sm:text-4xl md:text-5xl">
               At Tyrand
-            </h2>
+            </h1>
 
             <p className="text-lg leading-7 text-neutral-200">
-              We have had the privilege of working with a diverse range
-              of clients and delivering exceptional digital products
-              that drive success.
+              We partner with ambitious founders and global enterprises to solve high-stakes engineering problems—from zero-retention AI strategy and biotech platforms to high-concurrency marketplaces and POS ecosystems.
             </p>
           </div>
         </FadeIn>
 
         <FadeIn delay={0.15}>
-          <div className="mt-12 inline-flex bg-neutral-800 px-4 py-3">
-            <p className="text-xl text-white">
-              Here are ten examples of our notable works:
-            </p>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
+            <div className="inline-flex border border-neutral-800 bg-neutral-900 px-4 py-3">
+              <p className="text-base text-white sm:text-xl">
+                9 Featured Client Engagements &amp; Case Studies
+              </p>
+            </div>
+
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-2 bg-lime-400 px-5 py-3 text-sm font-semibold text-neutral-950 transition hover:bg-lime-300"
+            >
+              Filter All Case Studies
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </FadeIn>
       </div>
 
       {/* Projects */}
       <StaggerContainer
-        staggerDelay={0.2}
+        staggerDelay={0.12}
         className="mt-12 grid grid-cols-1 lg:grid-cols-2"
       >
-        {projects.map((project, index) => (
-          <StaggerItem key={index}>
-            <div className="border-t border-neutral-800 pb-24 lg:border-r last:border-r-0">
-              {/* Category */}
-              <div className="border-b border-neutral-800 px-4 py-5 sm:px-6 sm:py-7 md:px-12">
-                <h3 className="text-2xl font-medium text-neutral-400">
-                  {project.category}
-                </h3>
-              </div>
-
-              {/* Content */}
-              <div className="space-y-7 px-4 pt-5 sm:px-6 sm:pt-7 md:px-12">
-                {/* Image */}
-                <ProjectImage src={project.image} alt={project.title} />
-
-                {/* Title + Website */}
-                <div className="flex items-center justify-between gap-5">
-                  <div>
-                    <h4 className="font-heading font-normal text-2xl tracking-tight text-neutral-200">
-                      {project.title}
-                    </h4>
-
-                    <div className="mt-3 inline-flex bg-neutral-800 px-4 py-2">
-                      <p className="text-lg text-neutral-400">
-                        {project.website}
-                      </p>
-                    </div>
-                  </div>
-
-                  <button className="bg-neutral-800 p-3 transition hover:bg-neutral-700">
-                    <ArrowUpRight className="h-7 w-7 text-lime-400" />
-                  </button>
+        {caseStudies.map((project) => (
+          <StaggerItem key={project.slug}>
+            <article className="flex h-full flex-col justify-between border-t border-neutral-800 pb-16 lg:odd:border-r">
+              <div>
+                {/* Category */}
+                <div className="flex items-center justify-between gap-4 border-b border-neutral-800 px-4 py-5 sm:px-6 sm:py-6 md:px-10">
+                  <h2 className="text-lg font-medium text-neutral-300 sm:text-xl">
+                    {project.category}
+                  </h2>
+                  <span className="shrink-0 text-xs uppercase tracking-[0.12em] text-lime-400">
+                    0{project.order}
+                  </span>
                 </div>
 
-                {/* Description */}
-                <p className="text-lg leading-7 text-neutral-400">
-                  {project.description}
-                </p>
+                {/* Content */}
+                <div className="space-y-6 px-4 pt-6 sm:px-6 md:px-10">
+                  {/* Image + Client Logo */}
+                  <ProjectImage
+                    src={project.heroImage}
+                    alt={`${project.clientName} — ${project.title}`}
+                    logo={project.logo}
+                    clientName={project.clientName}
+                  />
+
+                  {/* Title + Website */}
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="font-heading text-2xl font-normal tracking-tight text-white sm:text-3xl">
+                        <Link
+                          href={`/case-studies/${project.slug}`}
+                          className="transition hover:text-lime-400"
+                        >
+                          {project.clientName}
+                        </Link>
+                      </h3>
+                      <p className="mt-1 text-sm font-medium text-neutral-400">
+                        {project.title}
+                      </p>
+
+                      <a
+                        href={project.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-3 inline-flex items-center gap-2 border border-neutral-800 bg-neutral-900 px-3.5 py-2 text-sm text-neutral-300 transition hover:border-lime-400 hover:text-lime-400"
+                      >
+                        {project.website}
+                        <ArrowUpRight className="h-4 w-4 text-lime-400" />
+                      </a>
+                    </div>
+
+                    <Link
+                      href={`/case-studies/${project.slug}`}
+                      aria-label={`Open ${project.clientName} case study`}
+                      className="shrink-0 border border-neutral-800 bg-neutral-900 p-3 transition hover:border-lime-400 hover:bg-neutral-800"
+                    >
+                      <ArrowUpRight className="h-6 w-6 text-lime-400" />
+                    </Link>
+                  </div>
+
+                  {/* Problem Solved Highlight */}
+                  <div className="border border-neutral-800 bg-[#121212] p-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-lime-400">
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      Problem Solved
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-neutral-200">
+                      {project.problemSolved}
+                    </p>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-base leading-7 text-neutral-400">
+                    {project.tldr}
+                  </p>
+
+                  {/* Tech Stack */}
+                  <div className="flex flex-wrap gap-2">
+                    {project.techStack.slice(0, 4).map((tech) => (
+                      <span
+                        key={tech}
+                        className="border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-xs text-neutral-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+
+              {/* Action Link */}
+              <div className="mt-8 px-4 sm:px-6 md:px-10">
+                <Link
+                  href={`/case-studies/${project.slug}`}
+                  className="inline-flex w-full items-center justify-center gap-2 border border-neutral-800 bg-neutral-900 px-5 py-3.5 text-sm font-semibold text-white transition hover:border-lime-400 hover:bg-lime-400 hover:text-neutral-950"
+                >
+                  Read Full {project.clientName} Case Study
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </article>
           </StaggerItem>
         ))}
       </StaggerContainer>

@@ -9,14 +9,26 @@ Tyrand is a premier Helsinki-based software engineering agency specializing in d
 - SaaS Platform Engineering
 - CRM & POS System Development
 - Cloud Infrastructure & DevOps
-- SEO & Digital Marketing Services
+- SEO, AEO, GEO & Digital Marketing Services
 
 ## Industries Served
 - FinTech & Banking (Blockchain, DeFi, PCI-DSS compliance)
-- HealthTech & MedTech (HIPAA compliance, IoT medical devices)
-- SaaS Platforms (Microservices, Kubernetes)
-- E-Commerce (Headless commerce, AI recommendation engines)
-- Logistics & Supply Chain (Real-time tracking, algorithmic routing)
+- HealthTech & MedTech (HIPAA compliance, IoT medical devices, Biotech platforms)
+- SaaS Platforms (Microservices, Kubernetes, Booking & POS systems)
+- E-Commerce (Headless commerce, P2P rental marketplaces, AI recommendation engines)
+- Logistics & Supply Chain (Real-time tracking, algorithmic routing, industrial portals)
+
+## Client Case Studies (Crawlable Deep Dives)
+- All Case Studies Index: https://tyrand.dev/case-studies
+- Muse Gala (https://musegala.com.au/) — Peer-to-peer luxury fashion rental marketplace in Australia solving 4-day/8-day booking concurrency, cleaning/transit buffers, and lender split payouts: https://tyrand.dev/case-studies/muse-gala
+- Vendo Food / Vendopos (https://vendofood.com/) — Food-service cloud POS and back-office ecosystem unifying live order ingestion, dynamic menu configuration, and delivery telemetry: https://tyrand.dev/case-studies/vendo-food
+- Scuba Life (http://scubalife.net/) — Southern California scuba certification, Catalina Island charter packaging, and multi-stage cohort booking platform: https://tyrand.dev/case-studies/scuba-life
+- The Social Chamber (https://www.thesocialchamber.com/) — 24/7 Chinatown Singapore themed private lounge with conflict-free hourly slot reservations and smart-access automation: https://tyrand.dev/case-studies/the-social-chamber
+- SecondSight (https://secondsight.tech/) — UAE PDPL-compliant, zero-data-retention AI scenario planning and boardroom intelligence platform: https://tyrand.dev/case-studies/secondsight
+- sktchLABS (https://sktchlabs.com/) — Privacy-first generative AI photo-to-coloring-book platform with automated print-on-demand prep and permanent photo purging: https://tyrand.dev/case-studies/sktchlabs
+- Instrufix (https://instrufix.com/) — Hyperlocal musical instrument repair marketplace and luthier discovery directory anchored in the San Francisco Bay Area: https://tyrand.dev/case-studies/instrufix
+- Vivtex (https://vivtex.com/) — Institutional biotech digital platform for MIT-spinout oral biologics and robotic/AI GI-ORIS™ drug screening: https://tyrand.dev/case-studies/vivtex
+- Bailun Bio (https://bailunbio.cn/) — Global bioreactor (0.1L lab to 400KL industrial GMP fermenters) technical catalog and B2B turnkey RFQ portal: https://tyrand.dev/case-studies/bailun-bio
 
 ## Company Information
 - **Location:** Pekankatu 5 A 21, Helsinki 00700, Finland
@@ -26,7 +38,8 @@ Tyrand is a premier Helsinki-based software engineering agency specializing in d
 ## Key Pages
 - About Us: https://tyrand.dev/about
 - Our Services: https://tyrand.dev/Services-Page
-- Portfolio & Case Studies: https://tyrand.dev/protfolio
+- Portfolio & Work: https://tyrand.dev/protfolio
+- Client Case Studies: https://tyrand.dev/case-studies
 - Development Process: https://tyrand.dev/process
 - Careers: https://tyrand.dev/careers
 - Contact: https://tyrand.dev/contact

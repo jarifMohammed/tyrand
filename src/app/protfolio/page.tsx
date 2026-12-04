@@ -1,47 +1,104 @@
-import React from 'react'
+import React from "react";
 import type { Metadata } from "next";
-import OurWorksHero from './_components/hero'
-import OurWorks from './_components/OurWorks'
-import CTA from '../_components/CTA'
+import OurWorksHero from "./_components/hero";
+import OurWorks from "./_components/OurWorks";
+import CTA from "../_components/CTA";
+import { caseStudies } from "@/data/caseStudies";
 
 export const metadata: Metadata = {
-  title: "Our Work & Portfolio | Tyrand — Case Studies & Projects",
+  title: "Our Work & Portfolio | Tyrand — Client Case Studies & Architectures",
   description:
-    "Browse Tyrand's portfolio of custom software projects, AI-powered platforms, CRM systems, e-commerce solutions, and enterprise applications. See how we've helped startups and enterprises build world-class digital products.",
+    "Browse Tyrand's portfolio and client case studies: Muse Gala, Vendo Food, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.",
   keywords: [
     "software portfolio",
     "case studies",
     "custom software projects",
     "AI platform development",
-    "CRM development portfolio",
+    "POS development portfolio",
     "SaaS project examples",
-    "enterprise software projects",
-    "web development portfolio",
-    "mobile app development projects",
+    "biotech digital platform",
+    "ecommerce marketplace case study",
+    "Tyrand client work",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   alternates: {
     canonical: "https://tyrand.dev/protfolio",
   },
   openGraph: {
-    title: "Our Work | Tyrand — Portfolio & Case Studies",
+    title: "Our Work | Tyrand — Portfolio & Client Case Studies",
     description:
-      "Browse our portfolio of custom software projects built for startups and enterprises across fintech, healthtech, e-commerce, and more.",
+      "9 real-world software, AI, marketplace, POS, and biotech engagements engineered for scale and measurable ROI.",
     url: "https://tyrand.dev/protfolio",
     type: "website",
   },
   twitter: {
-    title: "Our Work | Tyrand — Portfolio & Case Studies",
+    title: "Our Work | Tyrand — Portfolio & Client Case Studies",
     description:
-      "Custom software projects built for startups and enterprises across fintech, healthtech, e-commerce, and more.",
+      "9 real-world software, AI, marketplace, POS, and biotech engagements engineered for scale and measurable ROI.",
   },
+};
+
+const portfolioJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://tyrand.dev/protfolio#webpage",
+      url: "https://tyrand.dev/protfolio",
+      name: "Our Work & Portfolio | Tyrand",
+      description:
+        "Portfolio of Tyrand's client engagements and engineering case studies.",
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: caseStudies.length,
+        itemListElement: caseStudies.map((study, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          url: `https://tyrand.dev/case-studies/${study.slug}`,
+          name: `${study.clientName}: ${study.title}`,
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://tyrand.dev",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Work & Portfolio",
+          item: "https://tyrand.dev/protfolio",
+        },
+      ],
+    },
+  ],
 };
 
 export default function page() {
   return (
-    <div>
-        <OurWorksHero />
-        <OurWorks/>
-        <CTA/>
-    </div>
-  )
+    <main id="main-content">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioJsonLd) }}
+      />
+      <OurWorksHero />
+      <OurWorks />
+      <CTA />
+    </main>
+  );
 }

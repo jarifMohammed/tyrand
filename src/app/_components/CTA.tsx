@@ -23,7 +23,7 @@ export default function CTA() {
               </FadeIn>
               <FadeIn delay={0.4}>
                 <MagneticButton>
-                  <Link href="./contact" className="mt-12 inline-block bg-lime-400 px-8 py-4 text-lg font-medium text-neutral-900 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_40px_rgba(163,230,53,0.35)]">
+                  <Link href="/contact" className="mt-12 inline-block bg-lime-400 px-8 py-4 text-lg font-medium text-neutral-900 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_40px_rgba(163,230,53,0.35)]">
                     Start Project
                   </Link>
                 </MagneticButton>

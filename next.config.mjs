@@ -13,6 +13,7 @@ const nextConfig = {
   swcMinify: true,
 
   images: {
+    dangerouslyAllowSVG: true,
     // Use modern formats
     formats: ['image/avif', 'image/webp'],
     // Optimize device sizes for responsive images

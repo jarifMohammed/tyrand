@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FadeIn from "./motion/FadeIn";
 import { motion } from "motion/react";
 
@@ -110,6 +111,15 @@ export default function TrustedCompanies() {
                 </a>
               ))}
             </motion.div>
+          </div>
+
+          <div className="mt-4 flex justify-center">
+            <Link
+              href="/case-studies"
+              className="border border-neutral-800 bg-[#111111] px-5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-neutral-300 transition hover:border-lime-400 hover:text-lime-400"
+            >
+              Read Client Case Studies &rarr;
+            </Link>
           </div>
         </div>
       </div>

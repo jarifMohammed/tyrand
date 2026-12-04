@@ -18,6 +18,8 @@ const industries = [
 
 const companyLinks = [
   { name: "About Us", href: "/about" },
+  { name: "Case Studies", href: "/case-studies" },
+  { name: "Our Work", href: "/protfolio" },
   { name: "Our Process", href: "/process" },
   { name: "Careers", href: "/careers" },
 ];

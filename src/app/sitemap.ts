@@ -1,9 +1,17 @@
 import { MetadataRoute } from 'next';
+import { caseStudies } from '@/data/caseStudies';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://tyrand.dev';
   // Use a fixed date for lastModified to avoid unnecessary re-crawling on every request
-  const lastModified = '2026-10-02T00:00:00.000Z';
+  const lastModified = '2026-10-15T00:00:00.000Z';
+
+  const caseStudyEntries: MetadataRoute.Sitemap = caseStudies.map((study) => ({
+    url: `${baseUrl}/case-studies/${study.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
 
   return [
     {
@@ -30,6 +38,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/case-studies`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+    },
+    ...caseStudyEntries,
     {
       url: `${baseUrl}/process`,
       lastModified,

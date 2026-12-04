@@ -9,7 +9,8 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/Services-Page" },
-  { name: "Work", href: "./protfolio" },
+  { name: "Work", href: "/protfolio" },
+  { name: "Case Studies", href: "/case-studies" },
   { name: "Process", href: "/process" },
   { name: "About", href: "/about" },
   { name: "Careers", href: "/careers" },
@@ -49,7 +50,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-3 xl:gap-5 lg:flex">
           {navLinks.map((item, index) => (
             <motion.div
               key={item.name}
@@ -63,7 +64,7 @@ export default function Navbar() {
             >
               <Link
                 href={item.href}
-                className="px-7 py-3 text-lg font-medium tracking-wide text-neutral-200 transition hover:bg-neutral-800 hover:text-lime-400"
+                className="px-4 py-3 text-base font-medium tracking-wide text-neutral-200 transition hover:bg-neutral-800 hover:text-lime-400 xl:px-5 xl:text-lg"
               >
                 {item.name}
               </Link>
@@ -73,7 +74,7 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <Link
-          href="./contact"
+          href="/contact"
           className="hidden bg-lime-400 px-6 py-3 text-lg font-medium text-neutral-900 transition hover:bg-lime-300 lg:block"
         >
           Contact Us
@@ -117,7 +118,7 @@ export default function Navbar() {
                 </motion.div>
               ))}
               <Link
-                href="./contact"
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="mt-2 block bg-lime-400 px-4 py-3 text-center text-lg font-medium text-neutral-900 transition hover:bg-lime-300"
               >

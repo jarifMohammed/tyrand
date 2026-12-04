@@ -106,13 +106,13 @@ export default function Hero() {
           {/* CTA Buttons */}
           <FadeIn delay={0.6} className="mt-10 flex w-full max-w-sm flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4">
             <Link
-              href="./protfolio"
+              href="/protfolio"
               className="border border-neutral-800 bg-neutral-900/30 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-neutral-800 sm:px-8 sm:py-4 sm:text-lg"
             >
               Our Works
             </Link>
             <Link
-              href="./contact"
+              href="/contact"
               className="bg-lime-400 px-6 py-3 text-sm font-medium text-neutral-900 transition hover:bg-lime-300 sm:px-6 sm:py-4 sm:text-lg"
             >
               Contact Us
