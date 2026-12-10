@@ -1,50 +1,41 @@
-import React from 'react'
+import React from "react";
 import type { Metadata } from "next";
-import ContactUs from './_components/hero'
-import ContactInfo from './_components/ContactInfo'
-import ContactForm from './_components/ContactForm'
-import FAQ from '../_components/FAQ'
-import AboutCTA from './_components/AboutCTA'
+import ContactUs from "./_components/hero";
+import ContactInfo from "./_components/ContactInfo";
+import ContactForm from "./_components/ContactForm";
+import FAQ from "../_components/FAQ";
+import AboutCTA from "./_components/AboutCTA";
+
+const pageTitle = "Contact Tyrand | Get a Project Estimate";
+const pageDescription =
+  "Contact Tyrand in Helsinki for custom software, AI agents, CRM/POS systems, and SaaS engineering. Protected under NDA from day one.";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Tyrand — Get a Free Project Estimate",
-  description:
-    "Get in touch with Tyrand for custom software development, AI automation, CRM/POS solutions, and enterprise integrations. Based in Helsinki, Finland — serving clients worldwide. Free project estimate available.",
-  keywords: [
-    "contact Tyrand",
-    "free project estimate",
-    "custom software quote",
-    "software development consultation",
-    "AI automation services",
-    "Helsinki software agency contact",
-    "hire software developers",
-    "enterprise software consultation",
-  ],
+  title: pageTitle,
+  description: pageDescription,
   alternates: {
-    canonical: "https://tyrand.dev/contact",
+    canonical: "/contact",
   },
   openGraph: {
-    title: "Contact Tyrand | Get a Free Project Estimate",
-    description:
-      "Reach out to discuss your next project. Based in Helsinki, Finland — serving clients worldwide.",
+    title: `${pageTitle} | Tyrand`,
+    description: pageDescription,
     url: "https://tyrand.dev/contact",
     type: "website",
   },
   twitter: {
-    title: "Contact Tyrand | Get a Free Project Estimate",
-    description:
-      "Reach out to discuss your next project. Based in Helsinki, serving clients worldwide.",
+    title: `${pageTitle} | Tyrand`,
+    description: pageDescription,
   },
 };
 
-export default function page() {
+export default function ContactPage() {
   return (
-    <div>
+    <main id="main-content">
       <ContactUs />
-      <ContactInfo/>
-      <ContactForm/>
-      <FAQ/>
-      <AboutCTA/>
-    </div>
-  )
+      <ContactInfo />
+      <ContactForm />
+      <FAQ />
+      <AboutCTA />
+    </main>
+  );
 }

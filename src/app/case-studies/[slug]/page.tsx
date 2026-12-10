@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   AlertTriangle,
   Sparkles,
+  Quote,
 } from "lucide-react";
 import {
   caseStudies,
@@ -21,6 +22,8 @@ import {
 } from "@/data/caseStudies";
 import CTA from "@/app/_components/CTA";
 import FadeIn from "@/app/_components/motion/FadeIn";
+import { JsonLd } from "@/components/JsonLd";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
 
 export async function generateStaticParams() {
   return caseStudies.map((study) => ({
@@ -36,57 +39,29 @@ export async function generateMetadata({
   const study = getCaseStudyBySlug(params.slug);
   if (!study) {
     return {
-      title: "Case Study Not Found | Tyrand",
+      title: "Case Study Not Found",
     };
   }
-
-  const canonicalUrl = `https://tyrand.dev/case-studies/${study.slug}`;
 
   return {
     title: study.metaTitle,
     description: study.metaDescription,
-    keywords: [
-      ...study.keywords,
-      "Tyrand case study",
-      "custom software engineering",
-      study.industryLabel,
-    ],
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-snippet": -1,
-        "max-image-preview": "large",
-        "max-video-preview": -1,
-      },
-    },
     alternates: {
-      canonical: canonicalUrl,
+      canonical: `/case-studies/${study.slug}`,
     },
     openGraph: {
       type: "article",
-      url: canonicalUrl,
-      title: study.metaTitle,
+      url: `https://tyrand.dev/case-studies/${study.slug}`,
+      title: `${study.metaTitle} | Tyrand`,
       description: study.metaDescription,
       publishedTime: study.publishedAt,
-      authors: ["Tyrand Engineering"],
-      tags: study.keywords,
-      images: [
-        {
-          url: study.heroImage,
-          width: 1200,
-          height: 630,
-          alt: `${study.clientName} — ${study.title}`,
-        },
-      ],
+      modifiedTime: study.updatedAt ?? study.publishedAt,
+      authors: study.author ? [study.author.name] : ["Tyrand"],
     },
     twitter: {
       card: "summary_large_image",
-      title: study.metaTitle,
+      title: `${study.metaTitle} | Tyrand`,
       description: study.metaDescription,
-      images: [study.heroImage],
     },
   };
 }
@@ -104,48 +79,33 @@ export default function CaseStudyDetailPage({
 
   const related = getRelatedCaseStudies(study.slug, 3);
   const canonicalUrl = `https://tyrand.dev/case-studies/${study.slug}`;
+  const ogImageUrl = `https://tyrand.dev/case-studies/${study.slug}/opengraph-image`;
 
-  // Rich GEO + AEO + SEO Schema Graph
-  const jsonLd = {
+  const articleAndBreadcrumb = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
+        "@type": "Article",
         "@id": `${canonicalUrl}#article`,
         headline: `${study.clientName}: ${study.title}`,
         description: study.metaDescription,
-        abstract: study.tldr,
         datePublished: study.publishedAt,
-        dateModified: "2026-10-15",
-        mainEntityOfPage: {
-          "@type": "WebPage",
-          "@id": canonicalUrl,
-        },
-        author: {
-          "@type": "Organization",
-          name: "Tyrand",
-          url: "https://tyrand.dev",
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Tyrand",
-          url: "https://tyrand.dev",
-          logo: {
-            "@type": "ImageObject",
-            url: "https://tyrand.dev/image/tyrand_logo.jpeg",
-          },
-        },
+        dateModified: study.updatedAt ?? study.publishedAt,
+        author: study.author
+          ? {
+              "@type": "Person",
+              name: study.author.name,
+              ...(study.author.linkedin ? { url: study.author.linkedin } : {}),
+            }
+          : { "@id": "https://tyrand.dev/#organization" },
+        publisher: { "@id": "https://tyrand.dev/#organization" },
+        mainEntityOfPage: canonicalUrl,
+        image: ogImageUrl,
         about: {
           "@type": "Organization",
           name: study.clientName,
           url: study.website,
-          sameAs: [study.website],
         },
-        keywords: study.keywords.join(", "),
-        mentions: study.techStack.map((tech) => ({
-          "@type": "Thing",
-          name: tech,
-        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -154,7 +114,7 @@ export default function CaseStudyDetailPage({
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://tyrand.dev",
+            item: "https://tyrand.dev/",
           },
           {
             "@type": "ListItem",
@@ -166,30 +126,16 @@ export default function CaseStudyDetailPage({
             "@type": "ListItem",
             position: 3,
             name: study.clientName,
-            item: canonicalUrl,
           },
         ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: study.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.answer,
-          },
-        })),
       },
     ],
   };
 
   return (
     <main id="main-content" className="min-h-screen bg-[#0D0D0D]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={articleAndBreadcrumb} />
+      <FaqJsonLd faqs={study.faqs} />
 
       <article>
         {/* Hero Header */}
@@ -229,7 +175,6 @@ export default function CaseStudyDetailPage({
                       alt={`${study.clientName} logo`}
                       width={120}
                       height={48}
-                      priority
                       unoptimized={study.logo.endsWith(".svg")}
                       className="max-h-10 w-auto object-contain"
                     />
@@ -277,11 +222,35 @@ export default function CaseStudyDetailPage({
                 </div>
               </div>
 
-              {/* Main H1 & Tagline */}
+              {/* Main H1 & Byline */}
               <FadeIn className="mt-8 max-w-4xl">
                 <h1 className="font-heading text-3xl font-normal leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                   {study.clientName}: {study.title}
                 </h1>
+                <div className="mt-4 flex flex-wrap items-center gap-4 text-xs uppercase tracking-[0.12em] text-neutral-400">
+                  {study.author && (
+                    <span>
+                      By{" "}
+                      {study.author.linkedin ? (
+                        <a
+                          href={study.author.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-neutral-200 underline hover:text-lime-400"
+                        >
+                          {study.author.name}
+                        </a>
+                      ) : (
+                        <span className="text-neutral-200">{study.author.name}</span>
+                      )}{" "}
+                      ({study.author.role})
+                    </span>
+                  )}
+                  <time dateTime={study.publishedAt}>Published {study.publishedAt}</time>
+                  {study.updatedAt && (
+                    <time dateTime={study.updatedAt}>Updated {study.updatedAt}</time>
+                  )}
+                </div>
                 <p className="mt-5 text-lg leading-8 text-neutral-300 sm:text-xl">
                   {study.tagline}
                 </p>
@@ -294,7 +263,6 @@ export default function CaseStudyDetailPage({
                   alt={`${study.clientName} website first-page preview`}
                   width={1280}
                   height={800}
-                  priority
                   className="h-auto w-full object-cover object-top"
                 />
               </div>
@@ -316,27 +284,53 @@ export default function CaseStudyDetailPage({
           </div>
         </header>
 
-        {/* Key Outcomes Strip */}
-        <section aria-label="Commercial and Technical Outcomes" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
-          <div className="grid grid-cols-1 divide-y divide-neutral-800 border-x border-b border-neutral-800 bg-[#0F0F0F] md:grid-cols-3 md:divide-x md:divide-y-0">
-            {study.outcomes.map((outcome) => (
-              <div key={outcome.label} className="p-6 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
-                  {outcome.label}
-                </p>
-                <p className="mt-2 font-heading text-2xl font-normal text-lime-400 sm:text-3xl">
-                  {outcome.value}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-neutral-300">
-                  {outcome.detail}
-                </p>
-              </div>
-            ))}
-          </div>
+        {/* Key Results / Outcomes Strip (owner-supplied measured results take precedence over labels) */}
+        <section
+          aria-label="Commercial and Technical Outcomes"
+          className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+        >
+          {study.results && study.results.length > 0 ? (
+            <div className="grid grid-cols-1 divide-y divide-neutral-800 border-x border-b border-neutral-800 bg-[#0F0F0F] md:grid-cols-3 md:divide-x md:divide-y-0">
+              {study.results.map((result) => (
+                <div key={result.metric} className="p-6 sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                    {result.metric}
+                  </p>
+                  <p className="mt-2 font-heading text-2xl font-normal text-lime-400 sm:text-3xl">
+                    {result.value}
+                  </p>
+                  {result.context && (
+                    <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+                      {result.context}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 divide-y divide-neutral-800 border-x border-b border-neutral-800 bg-[#0F0F0F] md:grid-cols-3 md:divide-x md:divide-y-0">
+              {study.outcomes.map((outcome) => (
+                <div key={outcome.label} className="p-6 sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                    {outcome.label}
+                  </p>
+                  <p className="mt-2 font-heading text-2xl font-normal text-lime-400 sm:text-3xl">
+                    {outcome.value}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-neutral-300">
+                    {outcome.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Business Context + Challenge vs Solution */}
-        <section aria-label="Business Context, Challenge and Engineering Solution" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
+        <section
+          aria-label="Business Context, Challenge and Engineering Solution"
+          className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+        >
           <div className="border-x border-b border-neutral-800 bg-[#0D0D0D]">
             {/* Context */}
             <div className="border-b border-neutral-800 px-6 py-10 sm:px-10 md:px-14">
@@ -364,7 +358,10 @@ export default function CaseStudyDetailPage({
                 </h2>
                 <ul className="mt-6 space-y-4">
                   {study.challenges.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-7 text-neutral-300 sm:text-base">
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm leading-7 text-neutral-300 sm:text-base"
+                    >
                       <span className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-amber-400" />
                       <span>{item}</span>
                     </li>
@@ -383,7 +380,10 @@ export default function CaseStudyDetailPage({
                 </h2>
                 <ul className="mt-6 space-y-4">
                   {study.solutions.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-7 text-neutral-300 sm:text-base">
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-sm leading-7 text-neutral-300 sm:text-base"
+                    >
                       <CheckCircle2 className="mt-1.5 h-4 w-4 shrink-0 text-lime-400" />
                       <span>{item}</span>
                     </li>
@@ -395,7 +395,10 @@ export default function CaseStudyDetailPage({
         </section>
 
         {/* System Architecture Blueprint + Tech Stack */}
-        <section aria-label="Technical Architecture Blueprint" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
+        <section
+          aria-label="Technical Architecture Blueprint"
+          className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+        >
           <div className="border-x border-b border-neutral-800 bg-[#0A0A0A] px-6 py-12 sm:px-10 md:px-14">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -408,7 +411,7 @@ export default function CaseStudyDetailPage({
                 </h2>
               </div>
               <Link
-                href="/Services-Page"
+                href="/services"
                 className="text-xs font-semibold uppercase tracking-[0.12em] text-neutral-400 transition hover:text-lime-400"
               >
                 Explore Tyrand Engineering Services →
@@ -451,13 +454,13 @@ export default function CaseStudyDetailPage({
               </div>
             </div>
 
-            {/* Strategic Sales Takeaway */}
+            {/* Strategic Takeaway */}
             <div className="mt-10 border border-neutral-800 bg-gradient-to-r from-neutral-900/90 to-[#11150D] p-6 sm:p-8">
               <div className="flex items-start gap-4">
                 <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-lime-400" />
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime-400">
-                    Senior Engineering &amp; Commercial Takeaway
+                    Engineering &amp; Commercial Takeaway
                   </p>
                   <p className="mt-2 text-base leading-7 text-neutral-200 sm:text-lg">
                     {study.salesTakeaway}
@@ -483,8 +486,30 @@ export default function CaseStudyDetailPage({
           </div>
         </section>
 
-        {/* Per-Case-Study AEO FAQ */}
-        <section aria-label="Case Study Questions and Answers" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
+        {/* Optional Client Quote (renders only when owner supplies quote with permission) */}
+        {study.quote && (
+          <section
+            aria-label="Client Quote"
+            className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+          >
+            <div className="border-x border-b border-neutral-800 bg-[#111111] px-6 py-12 sm:px-10 md:px-14">
+              <Quote className="h-7 w-7 text-lime-400" />
+              <blockquote className="mt-4 max-w-3xl font-heading text-xl leading-relaxed text-white sm:text-2xl">
+                &ldquo;{study.quote.text}&rdquo;
+              </blockquote>
+              <p className="mt-4 text-sm text-neutral-400">
+                <strong className="text-neutral-200">{study.quote.name}</strong> —{" "}
+                {study.quote.role}, {study.quote.company}
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Per-Case-Study FAQ */}
+        <section
+          aria-label="Case Study Questions and Answers"
+          className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+        >
           <div className="border-x border-b border-neutral-800 bg-[#0D0D0D] px-6 py-12 sm:px-10 md:px-14">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime-400">
               05 / Technical &amp; Business Q&amp;A
@@ -512,7 +537,10 @@ export default function CaseStudyDetailPage({
         </section>
 
         {/* Related Case Studies Internal Link Mesh */}
-        <section aria-label="Related Case Studies" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
+        <section
+          aria-label="Related Case Studies"
+          className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+        >
           <div className="border-x border-b border-neutral-800 bg-[#0A0A0A] px-6 py-12 sm:px-10 md:px-14">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>

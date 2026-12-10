@@ -6,74 +6,47 @@ import { caseStudies } from "@/data/caseStudies";
 import CaseStudiesList from "./_components/CaseStudiesList";
 import CTA from "@/app/_components/CTA";
 import FadeIn from "@/app/_components/motion/FadeIn";
+import { JsonLd } from "@/components/JsonLd";
+import { FaqJsonLd } from "@/components/FaqJsonLd";
+
+const pageTitle = "Case Studies: Shipped AI & Software";
+const pageDescription =
+  "Explore 8 software engineering case studies: Muse Gala, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.";
 
 export const metadata: Metadata = {
-  title: "Case Studies | Tyrand — Real-World Software, AI & SaaS Engineering",
-  description:
-    "Explore 8 technical and commercial case studies from Tyrand's client portfolio: Muse Gala, Scuba Life, The Social Chamber, SecondSight, sktchLABS, Instrufix, Vivtex, and Bailun Bio.",
-  keywords: [
-    "software engineering case studies",
-    "AI platform case studies",
-    "SaaS architecture examples",
-    "custom ecommerce marketplace case study",
-    "POS software case study",
-    "biotech web platform",
-    "UAE PDPL AI software",
-    "Tyrand portfolio case studies",
-  ],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-snippet": -1,
-      "max-image-preview": "large",
-      "max-video-preview": -1,
-    },
-  },
+  title: pageTitle,
+  description: pageDescription,
   alternates: {
-    canonical: "https://tyrand.dev/case-studies",
+    canonical: "/case-studies",
   },
   openGraph: {
-    title: "Client Case Studies | Tyrand — Deep Tech Software Agency",
-    description:
-      "How Tyrand architects high-concurrency marketplaces, zero-retention enterprise AI, booking systems, and biotech platforms across 8 global engagements.",
+    title: `${pageTitle} | Tyrand`,
+    description: pageDescription,
     url: "https://tyrand.dev/case-studies",
     type: "website",
-    images: [
-      {
-        url: "/image/tyrand_logo.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Tyrand Client Case Studies",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Client Case Studies | Tyrand",
-    description:
-      "8 technical & business case studies across AI, E-Commerce, Booking, Hospitality, Biotech & Manufacturing.",
-    images: ["/image/tyrand_logo.jpeg"],
+    title: `${pageTitle} | Tyrand`,
+    description: pageDescription,
   },
 };
 
 const indexFaqs = [
   {
-    question: "What types of software projects does Tyrand deliver in its client case studies?",
+    question: "What types of software projects are covered in Tyrand's case studies?",
     answer:
-      "Tyrand engineers custom peer-to-peer rental marketplaces (Muse Gala), multi-stage cohort and hourly space booking platforms (Scuba Life, The Social Chamber), zero-retention enterprise AI strategy systems (SecondSight), privacy-first generative AI media pipelines (sktchLABS), hyperlocal service directories (Instrufix), and biotech/industrial portals (Vivtex, Bailun Bio).",
+      "The case studies cover peer-to-peer rental marketplaces (Muse Gala), multi-stage cohort and hourly booking platforms (Scuba Life, The Social Chamber), zero-retention AI strategy tools (SecondSight), generative AI photo-to-print pipelines (sktchLABS), local repair directories (Instrufix), and biotech or industrial portals (Vivtex, Bailun Bio).",
   },
   {
-    question: "How does Tyrand balance engineering depth with measurable commercial ROI?",
+    question: "How does Tyrand connect architecture decisions to business outcomes?",
     answer:
-      "Every architecture starts from the revenue bottleneck—eliminating double-booking race conditions, replacing manual email scheduling with self-serve checkout, enforcing zero-retention data compliance to pass enterprise InfoSec review, or structuring technical specs to accelerate global B2B RFQs.",
+      "Each engagement starts from the operational bottleneck—preventing double-bookings with atomic locks, replacing manual email scheduling with self-serve checkout, isolating sensitive AI inputs with zero data retention, or structuring technical catalogues for international RFQs.",
   },
   {
-    question: "Does Tyrand sign NDAs and support strict regional compliance such as GDPR or UAE PDPL?",
+    question: "Does Tyrand sign NDAs for confidential product work?",
     answer:
-      "Yes. Tyrand operates under strict confidentiality and mutual NDAs from discovery onward, architecting zero-data-retention AI boundaries, GDPR-ready ephemeral media lifecycles, PCI-DSS payment flows, and UAE PDPL-compliant enterprise systems.",
+      "Yes. Tyrand signs mutual Non-Disclosure Agreements from initial discovery and structures zero-retention AI boundaries, ephemeral media handling, and role-based access controls to protect client intellectual property.",
   },
 ];
 
@@ -85,14 +58,9 @@ const collectionJsonLd = {
       "@id": "https://tyrand.dev/case-studies#webpage",
       url: "https://tyrand.dev/case-studies",
       name: "Tyrand Client Case Studies",
-      description:
-        "Detailed engineering and business case studies covering 8 client platforms across AI, SaaS, E-Commerce, Hospitality, Biotech, and Industrial Manufacturing.",
+      description: pageDescription,
       isPartOf: { "@id": "https://tyrand.dev/#website" },
-      publisher: {
-        "@type": "Organization",
-        name: "Tyrand",
-        url: "https://tyrand.dev",
-      },
+      publisher: { "@id": "https://tyrand.dev/#organization" },
       mainEntity: {
         "@type": "ItemList",
         numberOfItems: caseStudies.length,
@@ -112,7 +80,7 @@ const collectionJsonLd = {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://tyrand.dev",
+          item: "https://tyrand.dev/",
         },
         {
           "@type": "ListItem",
@@ -122,27 +90,14 @@ const collectionJsonLd = {
         },
       ],
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: indexFaqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: faq.answer,
-        },
-      })),
-    },
   ],
 };
 
 export default function CaseStudiesPage() {
   return (
     <main id="main-content" className="min-h-screen bg-[#0D0D0D]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
-      />
+      <JsonLd data={collectionJsonLd} />
+      <FaqJsonLd faqs={indexFaqs} />
 
       {/* Hero Section */}
       <section className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
@@ -154,8 +109,8 @@ export default function CaseStudiesPage() {
               fill
               sizes="100vw"
               className="object-cover object-center opacity-25"
-              quality={75}
-              priority
+              quality={45}
+              loading="lazy"
             />
             <div
               className="absolute inset-0"
@@ -168,7 +123,10 @@ export default function CaseStudiesPage() {
           <div className="absolute inset-0 bg-black/50" />
 
           <FadeIn className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 text-center sm:px-8">
-            <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-neutral-400">
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-6 flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-neutral-400"
+            >
               <Link href="/" className="transition hover:text-lime-400">
                 Home
               </Link>
@@ -177,33 +135,33 @@ export default function CaseStudiesPage() {
             </nav>
 
             <h1 className="font-heading text-4xl font-normal tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Engineering Case Studies That Prove Commercial Impact
+              Software Case Studies and Technical Breakdowns
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-7 text-neutral-300 sm:text-lg sm:leading-8">
-              Explore how real businesses across Australia, Singapore, the UAE, the United States, and China solve high-stakes operational, compliance, and growth challenges—from zero-retention AI strategy to high-concurrency rental logistics.
+              Examine how businesses across Australia, Singapore, the UAE, the United States, and China solve booking concurrency, data confidentiality, and B2B discovery challenges.
             </p>
 
-            {/* Executive Trust Pillars */}
+            {/* Trust Pillars */}
             <div className="mt-10 grid w-full grid-cols-1 gap-4 text-left sm:grid-cols-3">
               <div className="border border-neutral-800 bg-neutral-950/70 p-4 backdrop-blur-sm">
                 <Cpu className="h-5 w-5 text-lime-400" />
-                <p className="mt-2 text-sm font-semibold text-white">Senior Systems Architecture</p>
+                <p className="mt-2 text-sm font-semibold text-white">Systems Architecture</p>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-                  Atomic locking, idempotent POS queues, and hardened zero-retention AI boundaries.
+                  Atomic booking locks, idempotent workflows, and zero-retention AI boundaries.
                 </p>
               </div>
               <div className="border border-neutral-800 bg-neutral-950/70 p-4 backdrop-blur-sm">
                 <TrendingUp className="h-5 w-5 text-lime-400" />
-                <p className="mt-2 text-sm font-semibold text-white">Revenue-First Execution</p>
+                <p className="mt-2 text-sm font-semibold text-white">Operational Outcomes</p>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-                  Built to eliminate manual bottlenecks, raise checkout conversion, and win enterprise RFQs.
+                  Built to remove manual coordination, support self-serve checkout, and qualify B2B RFQs.
                 </p>
               </div>
               <div className="border border-neutral-800 bg-neutral-950/70 p-4 backdrop-blur-sm">
                 <ShieldCheck className="h-5 w-5 text-lime-400" />
-                <p className="mt-2 text-sm font-semibold text-white">Compliance & Strict NDAs</p>
+                <p className="mt-2 text-sm font-semibold text-white">Privacy &amp; NDAs</p>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-400">
-                  Engineered for UAE PDPL, GDPR ephemeral privacy, GMP bioprocess specs, and PCI flows.
+                  Designed for UAE PDPL workflows, ephemeral photo purging, and strict NDAs.
                 </p>
               </div>
             </div>
@@ -214,15 +172,18 @@ export default function CaseStudiesPage() {
       {/* Filterable Case Studies Directory */}
       <CaseStudiesList />
 
-      {/* AEO FAQ Section */}
-      <section aria-label="Case Studies Frequently Asked Questions" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
+      {/* FAQ Section */}
+      <section
+        aria-label="Case Studies Frequently Asked Questions"
+        className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+      >
         <div className="border-x border-b border-neutral-800 bg-[#0A0A0A] px-6 py-14 sm:px-10 md:px-14">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-lime-400">
-              Engineering & Buyer FAQ
+              Engineering &amp; Buyer FAQ
             </p>
             <h2 className="mt-2 font-heading text-3xl font-normal tracking-tight text-white">
-              How Tyrand Turns Complex Requirements Into Production Software
+              How Tyrand Builds Custom Software
             </h2>
           </div>
 
@@ -241,7 +202,7 @@ export default function CaseStudiesPage() {
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-neutral-800 pt-8">
             <p className="text-sm text-neutral-300">
-              Want to see how a similar architecture applies to your roadmap?
+              Want to discuss how a similar architecture applies to your project?
             </p>
             <Link
               href="/contact"

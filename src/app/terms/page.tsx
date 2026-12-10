@@ -3,19 +3,11 @@ import type { Metadata } from "next";
 import FadeIn from "../_components/motion/FadeIn";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Tyrand — Master Service Agreement",
+  title: "Terms of Service — Master Agreement",
   description:
-    "Review Tyrand's terms of service covering intellectual property rights, NDA protections, transparent payment terms, project scope management, and liability for custom software development projects.",
-  keywords: [
-    "terms of service",
-    "software development agreement",
-    "intellectual property rights",
-    "NDA protection",
-    "transparent payment terms",
-    "master service agreement",
-  ],
+    "Review Tyrand's terms of service covering intellectual property rights, NDA protections, payment terms, scope management, and liability.",
   alternates: {
-    canonical: "https://tyrand.dev/terms",
+    canonical: "/terms",
   },
 };
 

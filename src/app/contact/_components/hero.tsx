@@ -28,8 +28,8 @@ export default function ContactUs() {
                   fill
                   sizes="100vw"
                   className="object-cover object-center"
-                  quality={75}
-                  priority
+                  quality={45}
+                  loading="lazy"
                 />
               </motion.div>
               <div className="absolute inset-0 animate-bg-glow-slow" style={{ background: "radial-gradient(ellipse at 50% 30%, rgba(163, 230, 53, 0.12), transparent 70%)", opacity: 0.25 }} />
@@ -44,7 +44,7 @@ export default function ContactUs() {
                   Get In Touch
                 </span>
               </FadeIn>
-              <TextReveal text="Let&apos;s Build Something Exceptional" as="h2" className="font-heading font-normal text-3xl tracking-tight text-white sm:text-4xl md:text-5xl" />
+              <TextReveal text="Contact Tyrand" as="h1" className="font-heading font-normal text-3xl tracking-tight text-white sm:text-4xl md:text-5xl" />
               <StaggerContainer staggerDelay={0.1} className="mt-6 flex flex-wrap items-center justify-center gap-4">
                 {["Design", "Engineering", "Strategy", "Support"].map((tag) => (
                   <StaggerItem key={tag}>

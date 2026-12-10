@@ -20,9 +20,14 @@ export default function Hero() {
   const contentY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
 
   return (
-    <section ref={ref} id="hero" aria-label="Tyrand — We build software that scales" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
-      <div className="relative overflow-hidden border border-neutral-800 bg-cover bg-center bg-no-repeat py-20 sm:py-24 md:py-32 lg:py-44 xl:py-60">
-        {/* Parallax Background — using next/image for optimization */}
+    <section
+      ref={ref}
+      id="hero"
+      aria-label="Tyrand — AI Automation and Custom Software Development"
+      className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
+    >
+      <div className="relative overflow-hidden border border-neutral-800 bg-cover bg-center bg-no-repeat py-20 sm:py-24 md:py-32 lg:py-44 xl:py-56">
+        {/* Parallax Background — only hero image gets priority */}
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
             className="absolute inset-0"
@@ -33,7 +38,7 @@ export default function Hero() {
           >
             <Image
               src="/image/hero-bg.webp"
-              alt="Tyrand deep tech software development — abstract technology background"
+              alt=""
               fill
               priority
               sizes="100vw"
@@ -44,11 +49,12 @@ export default function Hero() {
           <div
             className="absolute inset-0 animate-bg-glow-slow"
             style={{
-              background: "radial-gradient(ellipse at 50% 50%, rgba(163, 230, 53, 0.1), transparent 70%)",
+              background:
+                "radial-gradient(ellipse at 50% 50%, rgba(163, 230, 53, 0.1), transparent 70%)",
               opacity: 0.2,
             }}
           />
-          <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-lime-400/30 to-transparent animate-border-glow" />
+          <div className="animate-border-glow absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-lime-400/30 to-transparent" />
         </div>
 
         {/* Gradient overlay */}
@@ -59,20 +65,20 @@ export default function Hero() {
           style={{ opacity: contentOpacity, y: contentY }}
           className="relative z-10 flex flex-col items-center px-4 text-center sm:px-6"
         >
-          {/* Heading */}
           <h1
             className="max-w-5xl font-heading font-normal tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
-            style={{ fontSize: "clamp(1.75rem, 5vw, 7rem)", lineHeight: "var(--lh-display)" }}
+            style={{ fontSize: "clamp(1.75rem, 4.4vw, 5.25rem)", lineHeight: "var(--lh-h1)" }}
           >
-            <TextReveal text="We Build Software" as="span" />
-            <br />
-            <TextReveal text="That Scales" as="span" delay={0.4} />
+            <TextReveal
+              text="AI Automation and Custom Software Development, Built in Helsinki"
+              as="span"
+            />
           </h1>
 
           {/* Subtitle */}
           <FadeIn delay={0.3}>
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base sm:leading-7 md:mt-6">
-              We Design, Engineer and Scale Custom Software From AI-Powered Platforms To Enterprise Systems.
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base sm:leading-7 md:mt-6">
+              We design, build and ship AI agents, CRM and POS systems, and scalable SaaS platforms for startups and enterprises.
             </p>
           </FadeIn>
 
@@ -81,35 +87,57 @@ export default function Hero() {
             staggerDelay={0.06}
             className="mt-8 hidden flex-wrap items-center justify-center gap-3 sm:flex md:mt-10"
           >
-            {["AI & Automation", "CRM & POS", "SaaS Platforms", "Cloud & DevOps"].map((item) => (
-              <StaggerItem key={item}>
-                <span className="border border-neutral-800 bg-neutral-900/30 px-4 py-2 text-sm text-neutral-300 backdrop-blur-md">{item}</span>
+            {[
+              { label: "AI Agents", href: "/services/ai-agents" },
+              { label: "AI Automation", href: "/services/ai-automation" },
+              { label: "CRM Systems", href: "/services/crm-development" },
+              { label: "POS Systems", href: "/services/pos-development" },
+            ].map((item) => (
+              <StaggerItem key={item.label}>
+                <Link
+                  href={item.href}
+                  className="inline-block border border-neutral-800 bg-neutral-900/40 px-4 py-2 text-sm text-neutral-200 backdrop-blur-md transition hover:border-lime-400 hover:text-lime-400"
+                >
+                  {item.label}
+                </Link>
               </StaggerItem>
             ))}
           </StaggerContainer>
 
           {/* Services — mobile */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:hidden">
-            {["AI & Automation", "CRM & POS", "SaaS Platforms", "Cloud & DevOps"].map((item, i) => (
-              <motion.span
-                key={item}
+            {[
+              { label: "AI Agents", href: "/services/ai-agents" },
+              { label: "AI Automation", href: "/services/ai-automation" },
+              { label: "CRM Systems", href: "/services/crm-development" },
+              { label: "POS Systems", href: "/services/pos-development" },
+            ].map((item, i) => (
+              <motion.div
+                key={item.label}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: 0.3 + i * 0.06 }}
-                className="border border-neutral-800/60 bg-neutral-900/30 px-3 py-1.5 text-xs text-neutral-300"
               >
-                {item}
-              </motion.span>
+                <Link
+                  href={item.href}
+                  className="inline-block border border-neutral-800/60 bg-neutral-900/40 px-3 py-1.5 text-xs text-neutral-300"
+                >
+                  {item.label}
+                </Link>
+              </motion.div>
             ))}
           </div>
 
           {/* CTA Buttons */}
-          <FadeIn delay={0.6} className="mt-10 flex w-full max-w-sm flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4">
+          <FadeIn
+            delay={0.6}
+            className="mt-10 flex w-full max-w-sm flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:gap-4"
+          >
             <Link
-              href="/protfolio"
+              href="/portfolio"
               className="border border-neutral-800 bg-neutral-900/30 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-neutral-800 sm:px-8 sm:py-4 sm:text-lg"
             >
-              Our Works
+              Our Portfolio
             </Link>
             <Link
               href="/contact"

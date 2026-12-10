@@ -3,20 +3,11 @@ import type { Metadata } from "next";
 import FadeIn from "../_components/motion/FadeIn";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Tyrand — Data Protection & NDA Commitment",
+  title: "Privacy Policy — Data Protection & NDA",
   description:
-    "Read Tyrand's privacy policy covering data protection, NDA confidentiality, GDPR/CCPA compliance, secure payment processing, and enterprise-grade security protocols for all software development projects.",
-  keywords: [
-    "privacy policy",
-    "data protection",
-    "NDA software agency",
-    "GDPR compliance",
-    "CCPA compliance",
-    "confidential software development",
-    "secure payment processing",
-  ],
+    "Read Tyrand's privacy policy covering data protection, NDA confidentiality, and security protocols for software development projects.",
   alternates: {
-    canonical: "https://tyrand.dev/privacy",
+    canonical: "/privacy",
   },
 };
 

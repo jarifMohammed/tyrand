@@ -27,27 +27,8 @@ type DbTestimonial = {
   image?: string;
 };
 
-const defaultTestimonials: Testimonial[] = [
-  {
-    title: "Tyrand has been Instrumental in Transforming our Online Presence.",
-    description: "Their team's expertise in web development and design resulted in a visually stunning and user-friendly e-commerce platform. Our online sales have skyrocketed, and we couldn't be happier.",
-    name: "John Smith",
-    role: "CEO of Chic Boutique",
-    image: "/image/client-1.webp",
-    website: "#",
-  },
-  {
-    title: "Working with Tyrand was a breeze.",
-    description: "They understood our vision for a mobile app that streamlined our food delivery service. The app they delivered exceeded our expectations, and our customers love the seamless ordering experience. Tyrand is a trusted partner we highly recommend.",
-    name: "Sarah Johnson",
-    role: "Founder of HungryBites",
-    image: "/image/client-2.webp",
-    website: "#",
-  },
-];
-
 export default function Testimonials() {
-  const [testimonials, setTestimonials] = useState<Testimonial[]>(defaultTestimonials);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -64,7 +45,7 @@ export default function Testimonials() {
             image: item.image || "/image/client-1.webp",
             website: item.socialMediaHandle || "#",
           }));
-          setTestimonials([...defaultTestimonials, ...formatted]);
+          setTestimonials(formatted);
         }
       } catch (error) {
         console.error("Error fetching testimonials:", error);
@@ -74,6 +55,10 @@ export default function Testimonials() {
     };
     fetchTestimonials();
   }, []);
+
+  if (!isLoading && testimonials.length === 0) {
+    return null;
+  }
 
   return (
     <section>
@@ -85,11 +70,13 @@ export default function Testimonials() {
 
             <div className="relative z-10">
               <FadeIn>
-                <h2 className="text-3xl font-semibold text-white sm:text-4xl md:text-5xl">What Our Clients Say About Us</h2>
+                <h2 className="text-3xl font-semibold text-white sm:text-4xl md:text-5xl">
+                  What Our Clients Say About Us
+                </h2>
               </FadeIn>
               <FadeIn delay={0.15}>
                 <p className="mx-auto mt-4 max-w-4xl text-lg leading-8 text-neutral-300">
-                  At Tyrand, we take pride in delivering exceptional digital products and services that drive success for our clients. Here&apos;s what some of our satisfied clients have to say.
+                  Verified client feedback from completed engagements.
                 </p>
               </FadeIn>
             </div>
@@ -99,21 +86,11 @@ export default function Testimonials() {
           {isLoading ? (
             <div className="grid grid-cols-1 divide-y divide-neutral-800 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
               {[0, 1].map((i) => (
-                <div key={i} className="flex h-96 flex-col justify-between p-6 sm:p-8 lg:p-12 animate-pulse">
+                <div key={i} className="flex h-96 animate-pulse flex-col justify-between p-6 sm:p-8 lg:p-12">
                   <div>
-                    <div className="h-8 w-3/4 bg-neutral-800 rounded-md"></div>
-                    <div className="mt-4 h-6 w-full bg-neutral-800 rounded-md"></div>
-                    <div className="mt-2 h-6 w-5/6 bg-neutral-800 rounded-md"></div>
-                  </div>
-                  <div className="mt-10 flex flex-col gap-4 rounded-xl border border-neutral-800 bg-neutral-900/30 p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className="h-14 w-14 rounded-lg bg-neutral-800"></div>
-                      <div className="space-y-2">
-                        <div className="h-5 w-32 bg-neutral-800 rounded-md"></div>
-                        <div className="h-4 w-24 bg-neutral-800 rounded-md"></div>
-                      </div>
-                    </div>
-                    <div className="h-12 w-36 rounded-lg bg-neutral-800"></div>
+                    <div className="h-8 w-3/4 rounded-md bg-neutral-800" />
+                    <div className="mt-4 h-6 w-full rounded-md bg-neutral-800" />
+                    <div className="mt-2 h-6 w-5/6 rounded-md bg-neutral-800" />
                   </div>
                 </div>
               ))}
@@ -131,13 +108,15 @@ export default function Testimonials() {
                       <div className="flex items-center gap-4">
                         <Image src={item.image} alt={item.name} width={56} height={56} className="h-14 w-14 rounded-lg object-cover" />
                         <div>
-                          <h4 className="text-lg font-medium text-white sm:text-xl">{item.name}</h4>
+                          <p className="text-lg font-medium text-white sm:text-xl">{item.name}</p>
                           <p className="text-neutral-400">{item.role}</p>
                         </div>
                       </div>
-                      <Link href={item.website} className="flex items-center gap-2 rounded-lg bg-neutral-800 px-5 py-4 text-white transition hover:bg-neutral-700">
-                        Open Website <ArrowUpRight size={18} />
-                      </Link>
+                      {item.website !== "#" && (
+                        <Link href={item.website} className="flex items-center gap-2 rounded-lg bg-neutral-800 px-5 py-4 text-white transition hover:bg-neutral-700">
+                          Open Website <ArrowUpRight size={18} />
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </StaggerItem>

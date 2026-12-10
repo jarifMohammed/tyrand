@@ -40,6 +40,10 @@ export interface CaseStudy {
   metaTitle: string;
   metaDescription: string;
   publishedAt: string;
+  updatedAt?: string;
+  results?: { metric: string; value: string; context?: string }[];
+  quote?: { text: string; name: string; role: string; company: string };
+  author?: { name: string; role: string; linkedin?: string };
   faqs: CaseStudyFaq[];
 }
 
@@ -135,9 +139,9 @@ export const caseStudies: CaseStudy[] = [
       "rental marketplace architecture",
       "circular fashion ecommerce engineering",
     ],
-    metaTitle: "Muse Gala Case Study — Luxury Fashion Rental Marketplace | Tyrand",
+    metaTitle: "Muse Gala Case Study: Rental Marketplace",
     metaDescription:
-      "How Tyrand approaches high-concurrency peer-to-peer fashion rental platforms like Muse Gala: atomic 4-day/8-day booking locks, lender dashboards, and prepaid return logistics.",
+      "Peer-to-peer designer dress rental marketplace with atomic 4-day and 8-day booking locks, turnaround buffers, and split lender payouts.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -163,8 +167,8 @@ export const caseStudies: CaseStudy[] = [
     clientName: "Scuba Life",
     title: "Multi-Stage Certification, Trip Packaging & Cohort Booking Platform",
     category: "Adventure Tourism & Training Scheduling",
-    industrySlug: "saas",
-    industryLabel: "Booking & Experience Commerce",
+    industrySlug: "ecommerce",
+    industryLabel: "E-Commerce & Booking",
     region: "Los Angeles & Southern California, USA",
     website: "https://www.scubalife.net/",
     logo: "/image/scubalife.avif",
@@ -224,7 +228,7 @@ export const caseStudies: CaseStudy[] = [
     outcomes: [
       {
         label: "Admin Overhead",
-        value: "Reduced Manual Tag",
+        value: "Less manual coordination",
         detail: "Upfront cohort selection and intake capture replace back-and-forth scheduling emails.",
       },
       {
@@ -247,9 +251,9 @@ export const caseStudies: CaseStudy[] = [
       "Catalina Island dive trip booking",
       "cohort scheduling system",
     ],
-    metaTitle: "Scuba Life Case Study — Multi-Stage Course & Trip Booking | Tyrand",
+    metaTitle: "Scuba Life Case Study: Dive Booking Platform",
     metaDescription:
-      "How a cohort-aware booking architecture transforms multi-stage scuba certifications, Catalina Island trip packages, and private dive scheduling for Scuba Life in Los Angeles.",
+      "Cohort-aware booking platform for Southern California scuba courses, Catalina Island trip packages, and private dive instruction.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -359,9 +363,9 @@ export const caseStudies: CaseStudy[] = [
       "hospitality booking platform Singapore",
       "themed space booking UX",
     ],
-    metaTitle: "The Social Chamber Case Study — 24/7 Hourly Space Booking | Tyrand",
+    metaTitle: "The Social Chamber: 24/7 Hourly Room Booking",
     metaDescription:
-      "How a 24/7 hourly reservation and smart-access workflow powers themed private lounge suites for The Social Chamber in Chinatown, Singapore.",
+      "Hourly room reservation and unmanned access platform for a 24/7 themed private lounge and co-working venue in Chinatown, Singapore.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -471,9 +475,9 @@ export const caseStudies: CaseStudy[] = [
       "zero data retention enterprise AI",
       "strategic intelligence SaaS",
     ],
-    metaTitle: "SecondSight Case Study — Zero-Retention AI Scenario Planning | Tyrand",
+    metaTitle: "SecondSight: Zero-Retention AI Planning",
     metaDescription:
-      "Inside the architecture of SecondSight: a UAE PDPL-compliant, zero-data-retention AI scenario planning platform turning executive strategy into board-ready intelligence.",
+      "UAE PDPL-compliant, zero-data-retention AI scenario planning platform that stress-tests strategy and exports board-ready PDF reports.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -583,9 +587,9 @@ export const caseStudies: CaseStudy[] = [
       "print on demand automation",
       "ephemeral image processing",
     ],
-    metaTitle: "sktchLABS Case Study — Privacy-First AI Coloring Book Platform | Tyrand",
+    metaTitle: "sktchLABS: AI Photo-to-Coloring Pipeline",
     metaDescription:
-      "How a privacy-first AI vision pipeline powers sktchLABS: turning personal photos into bold coloring books and printed deliverables with automatic data purging.",
+      "Privacy-first AI pipeline turning personal photos into bold coloring books and print deliverables with automatic post-completion purging.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -611,7 +615,7 @@ export const caseStudies: CaseStudy[] = [
     clientName: "Instrufix",
     title: "Hyperlocal Musical Instrument Repair Marketplace & Luthier Discovery Engine",
     category: "Specialty Service Directory & Marketplace",
-    industrySlug: "saas",
+    industrySlug: "ecommerce",
     industryLabel: "Local Marketplace & Directory",
     region: "San Francisco Bay Area & Nationwide, USA",
     website: "https://instrufix.com/",
@@ -695,9 +699,9 @@ export const caseStudies: CaseStudy[] = [
       "hyperlocal service marketplace SEO",
       "vertical directory architecture",
     ],
-    metaTitle: "Instrufix Case Study — Hyperlocal Instrument Repair Directory | Tyrand",
+    metaTitle: "Instrufix: Instrument Repair Marketplace",
     metaDescription:
-      "How taxonomy-driven discovery and local SEO power Instrufix to connect musicians with master luthiers, piano tuners, and instrument repair shops across the Bay Area and US.",
+      "Hyperlocal musical instrument repair directory and luthier marketplace powered by instrument-craft taxonomy and San Francisco Bay Area SEO.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -807,9 +811,9 @@ export const caseStudies: CaseStudy[] = [
       "pharma partnership web architecture",
       "deep tech life sciences website",
     ],
-    metaTitle: "Vivtex Case Study — Institutional Biotech & AI Platform | Tyrand",
+    metaTitle: "Vivtex: Biotech Digital Partner Platform",
     metaDescription:
-      "How precision digital engineering supports frontier biotech leaders like Vivtex (MIT spin-out, GI-ORIS™ oral biologics) in communicating scientific IP to global pharma partners.",
+      "Institutional biotech digital platform translating MIT-spinout GI-ORIS oral biologics robotics and AI screening for global pharma partners.",
     publishedAt: "2026-10-15",
     faqs: [
       {
@@ -835,8 +839,8 @@ export const caseStudies: CaseStudy[] = [
     clientName: "Bailun Bio",
     title: "Global Bioreactor Catalog, GMP Spec Architecture & B2B Turnkey Inquiry Portal",
     category: "Industrial Bioprocess & GMP Engineering Portal",
-    industrySlug: "logistics",
-    industryLabel: "Industrial Bioprocess & Manufacturing",
+    industrySlug: "healthtech",
+    industryLabel: "Bioprocess & MedTech",
     region: "Shanghai & Jiangsu, China / Global Export",
     website: "https://bailunbio.cn/",
     logo: "/image/bailun.png",
@@ -919,9 +923,9 @@ export const caseStudies: CaseStudy[] = [
       "GMP bioprocess equipment website",
       "B2B manufacturing RFQ architecture",
     ],
-    metaTitle: "Bailun Bio Case Study — Global Bioreactor & GMP B2B Portal | Tyrand",
+    metaTitle: "Bailun Bio: Bioreactor & GMP B2B Catalog",
     metaDescription:
-      "How structured technical catalogs and spec-driven RFQ workflows scale international bioprocess equipment discovery for Bailun Bio (0.1L benchtop to 400KL industrial GMP fermenters).",
+      "Structured B2B bioreactor catalog from 0.1L benchtop units to 400KL GMP fermenters with turnkey CIP links and spec-driven RFQ capture.",
     publishedAt: "2026-10-15",
     faqs: [
       {

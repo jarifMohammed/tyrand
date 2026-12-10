@@ -191,10 +191,7 @@ export default function CareersContent() {
             <FadeIn delay={0.3}>
               <div className="mx-auto max-w-3xl">
                 <p className="text-lg leading-loose text-neutral-400 md:text-xl">
-                  We&apos;re a collective of elite engineers, designers, and
-                  strategists building transformative digital tools. If you
-                  thrive on solving hard problems and shipping world-class
-                  products, we want to hear from you.
+                  We&apos;re a team of engineers, designers, and strategists building custom software, AI automation, and web platforms. If you enjoy solving real technical problems, we want to hear from you.
                 </p>
               </div>
             </FadeIn>
@@ -215,9 +212,9 @@ export default function CareersContent() {
             >
               {[
                 {
-                  title: "Elite Engineering Culture",
+                  title: "High Engineering Standards",
                   description:
-                    "Work alongside senior engineers who obsess over code quality, architecture, and performance.",
+                    "Work alongside senior engineers who care about code quality, architecture, and performance.",
                 },
                 {
                   title: "Remote-First Flexibility",
@@ -225,9 +222,9 @@ export default function CareersContent() {
                     "Work from Helsinki or anywhere in the world. We trust outcomes, not hours.",
                 },
                 {
-                  title: "Cutting-Edge Stack",
+                  title: "Modern Tech Stack",
                   description:
-                    "React, Next.js, TypeScript, AI/ML, and modern infrastructure — no legacy cruft.",
+                    "React, Next.js, TypeScript, AI/ML, and automated cloud infrastructure.",
                 },
                 {
                   title: "Growth & Ownership",

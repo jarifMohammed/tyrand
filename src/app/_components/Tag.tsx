@@ -1,19 +1,16 @@
-"use client";
-
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import FadeIn from "./motion/FadeIn";
-import { motion } from "motion/react";
+import { trustedCompaniesCount } from "@/data/site-stats";
 
 const brands = [
   {
-    name: "Muse gala",
+    name: "Muse Gala",
     url: "https://musegala.com.au/",
     logo: "/image/musegala.svg",
   },
   {
-    name: "scuba life",
+    name: "Scuba Life",
     url: "https://www.scubalife.net/",
     logo: "/image/scubalife.avif",
   },
@@ -28,85 +25,99 @@ const brands = [
     logo: "/image/secondsigt.webp",
   },
   {
-    name: "sktchlabs",
+    name: "sktchLABS",
     url: "https://sktchlabs.com/",
     logo: "/image/sketchlabs.webp",
   },
   {
-    name: "instrufix",
+    name: "Instrufix",
     url: "https://instrufix.com/",
     logo: "/image/instrufix-1.webp",
   },
   {
-    name: "vivtex",
+    name: "Vivtex",
     url: "https://vivtex.com/",
     logo: "/image/vivtex.webp",
   },
   {
-    name: "bailunbio",
+    name: "Bailun Bio",
     url: "https://bailunbio.cn/",
     logo: "/image/bailun.png",
-  }
+  },
 ];
 
-// Duplicate the array to create a seamless infinite scrolling effect
-const duplicatedBrands = [...brands, ...brands, ...brands, ...brands];
+function LogoItem({
+  logo,
+  hidden = false,
+}: {
+  logo: (typeof brands)[number];
+  hidden?: boolean;
+}) {
+  return (
+    <li className="shrink-0">
+      <a
+        href={logo.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={hidden ? -1 : undefined}
+        className="flex flex-col items-center justify-center gap-4 transition-transform duration-300 hover:scale-105"
+      >
+        <Image
+          src={logo.logo}
+          alt={hidden ? "" : `${logo.name} logo`}
+          width={140}
+          height={48}
+          unoptimized={logo.logo.endsWith(".svg")}
+          className="h-16 w-auto max-w-[180px] object-contain"
+          loading="lazy"
+          quality={60}
+        />
+        <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.14em] text-neutral-300">
+          {logo.name}
+        </span>
+      </a>
+    </li>
+  );
+}
 
 export default function TrustedCompanies() {
-  const ref = useRef<HTMLDivElement>(null);
+  const headingLabel = trustedCompaniesCount
+    ? `Trusted By ${trustedCompaniesCount} Companies`
+    : "Trusted By Our Clients";
 
   return (
-    <section ref={ref} id="trusted-companies" aria-label="Trusted by 25+ companies worldwide" className="text-center w-full">
+    <section
+      id="trusted-companies"
+      aria-label={headingLabel}
+      className="w-full text-center"
+    >
       <div className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
-        <div className="relative border-x border-b border-neutral-800 bg-neutral-900/20 py-10 flex flex-col items-center">
+        <div className="relative flex flex-col items-center border-x border-b border-neutral-800 bg-neutral-900/20 py-10">
           {/* Badge */}
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 z-10">
+          <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
             <FadeIn>
-              <div className="rounded-full border border-neutral-800 bg-[#111111] px-6 py-3 text-center flex items-center justify-center whitespace-nowrap">
+              <div className="flex items-center justify-center whitespace-nowrap rounded-full border border-neutral-800 bg-[#111111] px-6 py-3 text-center">
                 <span className="text-sm font-medium uppercase tracking-[0.14em] text-white">
-                  Trusted By 25+ Companies
+                  {headingLabel}
                 </span>
               </div>
             </FadeIn>
           </div>
 
-          {/* Marquee */}
-          <div className="flex overflow-hidden relative w-full h-40 items-center [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)] mt-4">
-            <motion.div
-              animate={{ x: [0, "-50%"] }}
-              transition={{
-                repeat: Infinity,
-                ease: "linear",
-                duration: 20,
-              }}
-              className="flex w-max space-x-24 items-center pr-24 will-change-transform"
-            >
-              {duplicatedBrands.map((brand, index) => (
-                <a
-                  key={index}
-                  href={brand.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col items-center justify-center gap-4 transition-transform duration-300 hover:scale-105"
-                >
-                  {brand.logo && (
-                      <Image
-                        src={brand.logo}
-                        alt={`${brand.name} logo`}
-                        width={200}
-                        height={80}
-                        unoptimized={brand.logo.endsWith(".svg")}
-                        className="h-20 w-auto object-contain max-w-[200px]"
-                        loading="lazy"
-                        quality={60}
-                      />
-                  )}
-                  <span className="text-xs font-semibold text-neutral-300 whitespace-nowrap tracking-[0.14em] uppercase">
-                    {brand.name}
-                  </span>
-                </a>
-              ))}
-            </motion.div>
+          {/* Marquee: rendered once visibly and once aria-hidden for seamless CSS loop */}
+          <div className="logo-strip relative mt-4 flex h-36 items-center [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
+            <div className="logo-track">
+              <ul>
+                {brands.map((brand) => (
+                  <LogoItem key={brand.name} logo={brand} />
+                ))}
+              </ul>
+              <ul aria-hidden="true">
+                {brands.map((brand) => (
+                  <LogoItem key={`${brand.name}-dup`} logo={brand} hidden />
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="mt-4 flex justify-center">

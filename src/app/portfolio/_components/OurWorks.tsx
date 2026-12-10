@@ -63,12 +63,12 @@ export default function OurWorks() {
       <div className="px-4 sm:px-6 md:px-12">
         <FadeIn>
           <div className="max-w-4xl space-y-4">
-            <h1 className="font-heading text-3xl font-normal tracking-tight text-white sm:text-4xl md:text-5xl">
-              At Tyrand
-            </h1>
+            <h2 className="font-heading text-3xl font-normal tracking-tight text-white sm:text-4xl md:text-5xl">
+              Client Case Studies
+            </h2>
 
             <p className="text-lg leading-7 text-neutral-200">
-              We partner with ambitious founders and global enterprises to solve high-stakes engineering problems—from zero-retention AI strategy and biotech platforms to high-concurrency marketplaces and POS ecosystems.
+              Each engagement below links to the full technical breakdown: the operational problem solved, architecture modules, and technology stack.
             </p>
           </div>
         </FadeIn>
@@ -77,7 +77,7 @@ export default function OurWorks() {
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4">
             <div className="inline-flex border border-neutral-800 bg-neutral-900 px-4 py-3">
               <p className="text-base text-white sm:text-xl">
-                8 Featured Client Engagements &amp; Case Studies
+                {caseStudies.length} Shipped Client Case Studies
               </p>
             </div>
 
@@ -103,9 +103,12 @@ export default function OurWorks() {
               <div>
                 {/* Category */}
                 <div className="flex items-center justify-between gap-4 border-b border-neutral-800 px-4 py-5 sm:px-6 sm:py-6 md:px-10">
-                  <h2 className="text-lg font-medium text-neutral-300 sm:text-xl">
+                  <Link
+                    href={`/industries/${project.industrySlug}`}
+                    className="text-lg font-medium text-neutral-300 transition hover:text-lime-400 sm:text-xl"
+                  >
                     {project.category}
-                  </h2>
+                  </Link>
                   <span className="shrink-0 text-xs uppercase tracking-[0.12em] text-lime-400">
                     0{project.order}
                   </span>
