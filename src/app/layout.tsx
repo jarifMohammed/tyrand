@@ -6,6 +6,8 @@ import Footer from "./_components/Footer";
 import Navbar from "./_components/navber";
 import PageTransition from "./_components/motion/PageTransition";
 import GoogleAnalytics from "./_components/GoogleAnalytics";
+import SmoothScroll from "./_components/SmoothScroll";
+import FloatingBottomBar from "./_components/FloatingBottomBar";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/data/site";
 import { foundingDate, founders } from "@/data/team";
@@ -122,9 +124,11 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${playfair.variable} antialiased`}>
         <JsonLd data={siteGraph} />
         <GoogleAnalytics />
+        <SmoothScroll />
         <Navbar />
         <PageTransition>{children}</PageTransition>
         <Footer />
+        <FloatingBottomBar />
       </body>
     </html>
   );
