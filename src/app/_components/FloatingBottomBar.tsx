@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, FolderKanban, Sparkles } from "lucide-react";
 
 export default function FloatingBottomBar() {
   const pathname = usePathname();
@@ -44,24 +44,41 @@ export default function FloatingBottomBar() {
     <AnimatePresence>
       {showContainer && (
         <motion.aside
-          aria-label="Quick contact bar"
+          aria-label="Quick navigation and contact bar"
           initial={{ y: 24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className={`pointer-events-none fixed inset-x-0 bottom-4 z-40 justify-center px-4 sm:bottom-6 ${
+          className={`pointer-events-none fixed inset-x-0 bottom-4 z-40 justify-center px-3 sm:bottom-6 sm:px-4 ${
             scrolledPastHero ? "flex" : "flex md:hidden"
           }`}
         >
-          <div className="pointer-events-auto relative flex items-center justify-center overflow-hidden border border-neutral-800 bg-[#0B0B0E]/90 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.75),0_0_28px_rgba(163,230,53,0.16)] backdrop-blur-xl">
+          <div className="pointer-events-auto relative flex items-center justify-center gap-1.5 overflow-hidden border border-neutral-800 bg-[#0B0B0E]/90 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.75),0_0_28px_rgba(163,230,53,0.16)] backdrop-blur-xl sm:gap-2 sm:p-2">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-lime-400/70 to-transparent" />
+
+            <Link
+              href="/case-studies"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-neutral-800 bg-neutral-900/80 px-3 py-2.5 text-xs font-medium text-neutral-200 transition hover:border-lime-400 hover:text-lime-400 sm:px-5 sm:py-3 sm:text-sm"
+            >
+              <Briefcase className="hidden h-4 w-4 sm:block" />
+              <span>Case Studies</span>
+            </Link>
+
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-neutral-800 bg-neutral-900/80 px-3 py-2.5 text-xs font-medium text-neutral-200 transition hover:border-lime-400 hover:text-lime-400 sm:px-5 sm:py-3 sm:text-sm"
+            >
+              <FolderKanban className="hidden h-4 w-4 sm:block" />
+              <span>Works</span>
+            </Link>
+
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2.5 bg-lime-400 px-6 py-3 text-sm font-semibold text-neutral-950 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_28px_rgba(163,230,53,0.45)] sm:px-8 sm:py-3.5 sm:text-base"
+              className="group inline-flex items-center gap-1.5 whitespace-nowrap bg-lime-400 px-4 py-2.5 text-xs font-semibold text-neutral-950 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_28px_rgba(163,230,53,0.45)] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
             >
-              <Sparkles className="h-4 w-4 shrink-0" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               <span>Contact Us</span>
-              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5" />
+              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
         </motion.aside>
