@@ -70,7 +70,7 @@ export default function Hero() {
             style={{ fontSize: "clamp(1.75rem, 4.4vw, 5.25rem)", lineHeight: "var(--lh-h1)" }}
           >
             <TextReveal
-              text="AI Automation and Custom Software Development, Built in Helsinki"
+              text="AI Automation and Custom Software Development Company"
               as="span"
             />
           </h1>
@@ -78,7 +78,7 @@ export default function Hero() {
           {/* Subtitle */}
           <FadeIn delay={0.3}>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base sm:leading-7 md:mt-6">
-              We design, build and ship AI agents, CRM and POS systems, and scalable SaaS platforms for startups and enterprises.
+              We design your brand, build websites and mobile apps, and engineer AI agents, CRM and POS systems, and scalable SaaS platforms for startups and enterprises.
             </p>
           </FadeIn>
 
