@@ -23,7 +23,7 @@ export default function Hero() {
     <section
       ref={ref}
       id="hero"
-      aria-label="Tyrand — AI Automation and Custom Software Development"
+      aria-label="Tyrand — AI Automation and Custom Software Company"
       className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36"
     >
       <div className="relative overflow-hidden border border-neutral-800 bg-cover bg-center bg-no-repeat py-20 sm:py-24 md:py-32 lg:py-44 xl:py-56">
@@ -78,7 +78,7 @@ export default function Hero() {
           {/* Subtitle */}
           <FadeIn delay={0.3}>
             <p className="mt-5 max-w-2xl text-sm leading-relaxed text-neutral-300 sm:text-base sm:leading-7 md:mt-6">
-              We design your brand, build websites and mobile apps, and engineer AI agents, CRM and POS systems, and scalable SaaS platforms for startups and enterprises.
+              We design your brand and build websites, mobile apps, AI agents, CRM and POS systems, and SaaS platforms.
             </p>
           </FadeIn>
 
@@ -137,7 +137,7 @@ export default function Hero() {
               href="/portfolio"
               className="border border-neutral-800 bg-neutral-900/30 px-6 py-3 text-sm font-medium text-white backdrop-blur-md transition hover:bg-neutral-800 sm:px-8 sm:py-4 sm:text-lg"
             >
-              Our Portfolio
+              See Our Work
             </Link>
             <Link
               href="/contact"

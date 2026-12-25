@@ -37,3 +37,4 @@ next-env.d.ts
 
 .env
 venv_deploy/
+public/image/*.pdf

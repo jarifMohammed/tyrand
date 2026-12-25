@@ -9,17 +9,17 @@ export const homeFaqs: Faq[] = [
   {
     question: "What services does Tyrand provide?",
     answer:
-      "Tyrand designs and builds custom software: AI agents and automation, CRM and POS systems, SaaS platforms, and web and mobile apps. We cover the full cycle, from discovery and UX design to engineering, QA, cloud deployment and ongoing support.",
+      "We design brands and build websites, mobile apps, AI agents, CRM and POS systems, and SaaS platforms. We handle design, engineering, QA, deployment, and post-launch support.",
   },
   {
     question: "How can Tyrand help my business?",
     answer:
-      "We replace manual workflows and off-the-shelf software limits with custom web apps, AI agents, CRM tools and automated pipelines tailored to your operations. Every project starts with stakeholder discovery and technical feasibility planning before engineering begins.",
+      "We replace manual spreadsheet work and rigid off-the-shelf tools with custom software built around how you operate. Every project starts with scoping your workflows and data before writing code.",
   },
   {
     question: "What industries does Tyrand work with?",
     answer:
-      "We build software for FinTech, HealthTech and biotech, SaaS platforms, e-commerce marketplaces, AI products, and logistics and manufacturing companies. Our team adapts data pipelines, user flows and access controls to each sector's operational requirements.",
+      "We've shipped products across e-commerce, hospitality, SaaS, AI, biotech, and industrial manufacturing. We adapt data models, access rules, and interfaces to fit each industry.",
   },
   // Owner input needed before enabling:
   // {
@@ -27,23 +27,23 @@ export const homeFaqs: Faq[] = [
   //   answer: "...",
   // },
   {
-    question: "Do you offer ongoing support and maintenance after launch?",
+    question: "Do you offer ongoing support after launch?",
     answer:
-      "Yes. Our Maintenance and Support team provides post-launch bug fixes, patch management, security updates, dependency upgrades, performance optimization and iterative feature enhancements so your product stays reliable as usage grows.",
+      "Yes. We stick around for bug fixes, security patches, dependency updates, and new features as your product grows.",
   },
   {
-    question: "Can you work with existing design or development frameworks?",
+    question: "Can you work with our existing codebase or design system?",
     answer:
-      "Yes. Our engineers and designers integrate directly with your existing design systems, component libraries, APIs, cloud infrastructure and CI/CD pipelines so you do not have to rebuild working tools from scratch.",
+      "Yes. We plug directly into your existing React or Next.js codebase, component library, APIs, and CI/CD setup instead of forcing a rewrite.",
   },
   {
-    question: "How involved will I be in the project development process?",
+    question: "How involved will I be during development?",
     answer:
-      "You stay involved across all five phases—discovery, UX/UI design, engineering, QA and delivery. We share scope documents, Figma prototypes, progress demos and milestone reviews before moving each stage forward.",
+      "You review scope docs, Figma prototypes, and working builds at every step across discovery, design, engineering, QA, and launch.",
   },
   {
-    question: "Can you help with website or app maintenance and updates?",
+    question: "Can you maintain or upgrade an existing website or app?",
     answer:
-      "Yes. Beyond initial launches, we handle ongoing framework upgrades, accessibility fixes, analytics reporting dashboards, bug triage and performance tuning for existing web and mobile applications.",
+      "Yes. We fix bugs, upgrade outdated dependencies, improve page speed and accessibility, and ship new features on live web and mobile apps.",
   },
 ];

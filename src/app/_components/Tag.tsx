@@ -72,7 +72,7 @@ function LogoItem({
           loading="lazy"
           quality={60}
         />
-        <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.14em] text-neutral-300">
+        <span className="whitespace-nowrap text-xs font-medium text-neutral-300">
           {logo.name}
         </span>
       </a>
@@ -82,8 +82,8 @@ function LogoItem({
 
 export default function TrustedCompanies() {
   const headingLabel = trustedCompaniesCount
-    ? `Trusted By ${trustedCompaniesCount} Companies`
-    : "Trusted By Our Clients";
+    ? `Trusted by ${trustedCompaniesCount} companies`
+    : "Teams we've built for";
 
   return (
     <section
@@ -96,8 +96,8 @@ export default function TrustedCompanies() {
           {/* Badge */}
           <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
             <FadeIn>
-              <div className="flex items-center justify-center whitespace-nowrap rounded-full border border-neutral-800 bg-[#111111] px-6 py-3 text-center">
-                <span className="text-sm font-medium uppercase tracking-[0.14em] text-white">
+              <div className="flex items-center justify-center whitespace-nowrap rounded-full border border-neutral-800 bg-[#111111] px-6 py-2.5 text-center">
+                <span className="text-sm font-medium text-white">
                   {headingLabel}
                 </span>
               </div>
@@ -123,9 +123,9 @@ export default function TrustedCompanies() {
           <div className="mt-4 flex justify-center">
             <Link
               href="/case-studies"
-              className="border border-neutral-800 bg-[#111111] px-5 py-2 text-xs font-medium uppercase tracking-[0.14em] text-neutral-300 transition hover:border-lime-400 hover:text-lime-400"
+              className="border border-neutral-800 bg-[#111111] px-5 py-2 text-xs font-medium text-neutral-300 transition hover:border-lime-400 hover:text-lime-400"
             >
-              Read Client Case Studies &rarr;
+              Read case studies
             </Link>
           </div>
         </div>

@@ -26,13 +26,14 @@ export default function FAQ() {
               </FadeIn>
               <FadeIn delay={0.15}>
                 <p className="mt-4 text-lg text-neutral-300">
-                  Still have any questions? Contact our team via{" "}
+                  Questions? Email us at{" "}
                   <a
                     href="mailto:info.tyrand@gmail.com"
                     className="cursor-pointer text-lime-400 hover:underline"
                   >
                     info.tyrand@gmail.com
                   </a>
+                  .
                 </p>
               </FadeIn>
             </div>

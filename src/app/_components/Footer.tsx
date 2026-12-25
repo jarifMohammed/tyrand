@@ -156,7 +156,7 @@ export default function Footer() {
                   href="/contact"
                   className="mb-8 inline-flex items-center gap-2 bg-lime-400 px-6 py-3 text-sm font-semibold text-neutral-900 transition hover:bg-lime-300"
                 >
-                  Estimate Your Project
+                  Start a project
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </MagneticButton>

@@ -18,44 +18,44 @@ import SectionBackground from "./SectionBackground";
 
 const services = [
   {
-    title: "AI Agents & LLM Systems",
+    title: "AI Agents",
     description:
-      "Custom tool-using AI agents, retrieval pipelines and zero-retention LLM workflows built for real business decisions.",
+      "Assistants that read your docs, call internal APIs, and draft structured outputs for your team.",
     href: "/services/ai-agents",
     icon: Bot,
   },
   {
-    title: "AI Workflow Automation",
+    title: "Workflow Automation",
     description:
-      "Automated document parsing, intake routing and multi-step operational pipelines that connect directly to your tools.",
+      "Connect forms, PDFs, and back-office tools so routine handoffs run without manual copying.",
     href: "/services/ai-automation",
     icon: Workflow,
   },
   {
-    title: "Custom CRM Development",
+    title: "Custom CRM",
     description:
-      "Tailored sales pipelines, client portals, role permissions and automated reporting built around how your team actually sells.",
+      "Track leads, quotes, client portals, and billing in one system built around how you sell.",
     href: "/services/crm-development",
     icon: Database,
   },
   {
-    title: "Custom POS Systems",
+    title: "POS Systems",
     description:
-      "Resilient point-of-sale, menu and catalog management, inventory sync and dispatch tracking for retail and food operators.",
+      "Counter checkout, menu updates, stock sync, and order tracking unified in one place.",
     href: "/services/pos-development",
     icon: CreditCard,
   },
   {
-    title: "SaaS & Web Platforms",
+    title: "Websites & SaaS",
     description:
-      "Multi-tenant Next.js applications, booking engines, marketplaces and APIs engineered for speed, reliability and clear SEO.",
+      "Fast web apps, marketplaces, and booking systems built with Next.js and PostgreSQL.",
     href: "/services#engineering",
     icon: Code2,
   },
   {
-    title: "Mobile, DevOps & Support",
+    title: "Mobile, Cloud & Support",
     description:
-      "iOS and Android apps, automated CI/CD, cloud infrastructure and long-term maintenance from one engineering team.",
+      "iOS and Android apps, cloud deployments, and ongoing updates after launch.",
     href: "/services#devops",
     icon: ShieldCheck,
   },
@@ -76,12 +76,12 @@ export default function Services() {
                   className="font-heading text-3xl font-normal tracking-tight text-white sm:text-4xl md:text-5xl"
                   style={{ lineHeight: "var(--lh-h1)" }}
                 >
-                  Our Services
+                  What we build
                 </h2>
               </FadeIn>
               <FadeIn delay={0.15}>
                 <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-neutral-300 sm:text-lg">
-                  AI agents, automation, CRM and POS systems, SaaS platforms and mobile apps engineered from discovery to launch.
+                  Brand design, websites, mobile apps, AI workflows, and internal business software.
                 </p>
               </FadeIn>
             </div>

@@ -15,16 +15,23 @@ export default function CTA() {
 
           <div className="relative z-10">
             <div className="mx-auto flex flex-col items-center text-center">
-              <TextReveal text="Thank You for Your Interest in Tyrand" as="h2" className="font-heading font-normal text-3xl tracking-tight leading-tight text-white md:text-4xl xl:text-5xl" />
+              <TextReveal
+                text="Have a project in mind?"
+                as="h2"
+                className="font-heading text-3xl font-normal leading-tight tracking-tight text-white md:text-4xl xl:text-5xl"
+              />
               <FadeIn delay={0.25}>
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-neutral-300">
-                  We would love to hear from you and discuss how we can help bring your digital ideas to life. Here are the different ways you can get in touch with us.
+                <p className="mt-5 max-w-2xl text-lg leading-8 text-neutral-300">
+                  Tell us what you&apos;re building and we&apos;ll reply with a clear scope and next steps.
                 </p>
               </FadeIn>
               <FadeIn delay={0.4}>
                 <MagneticButton>
-                  <Link href="/contact" className="mt-12 inline-block bg-lime-400 px-8 py-4 text-lg font-medium text-neutral-900 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_40px_rgba(163,230,53,0.35)]">
-                    Start Project
+                  <Link
+                    href="/contact"
+                    className="mt-10 inline-block bg-lime-400 px-8 py-4 text-lg font-medium text-neutral-900 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_40px_rgba(163,230,53,0.35)]"
+                  >
+                    Get in touch
                   </Link>
                 </MagneticButton>
               </FadeIn>

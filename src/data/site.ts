@@ -3,7 +3,7 @@ export const site = {
   url: "https://tyrand.dev",
   logo: "https://tyrand.dev/image/logo.png",
   description:
-    "Tyrand is a software agency that designs and builds AI agents and automation, CRM and POS systems, SaaS platforms, and web and mobile apps for startups and enterprises.",
+    "Tyrand designs brands, builds websites and mobile apps, and develops AI agents, CRM/POS tools, and SaaS platforms.",
   knowsAbout: [
     "AI agents",
     "AI automation",
