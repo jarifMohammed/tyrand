@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --background: #1A1A1A;
-  --foreground: #171717;
+  --background: #080808;
+  --foreground: #f5f4ef;
 
-  --text-display: clamp(3rem, 8vw, 7rem);
+  --text-display: clamp(2.5rem, 6vw, 5.25rem);
   --text-h1: clamp(2.25rem, 5vw, 4rem);
   --text-h2: clamp(1.75rem, 3.5vw, 2.5rem);
   --text-h3: clamp(1.25rem, 2vw, 1.5rem);
   --text-body: clamp(1rem, 1.2vw, 1.125rem);
 
-  --lh-display: 0.95;
+  --lh-display: 1.02;
   --lh-h1: 1.08;
   --lh-h2: 1.2;
   --lh-body: 1.65;
@@ -21,22 +21,10 @@
   --ls-wide: 0.14em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1A1A1A;
-    --foreground: #f0ede8;
-  }
-}
-
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 body {
@@ -63,27 +51,27 @@ body {
   }
 
   .animate-bg-glow {
-    animation: bg-glow 6s ease-in-out infinite alternate;
+    opacity: 0.3;
   }
 
   .animate-bg-glow-slow {
-    animation: bg-glow 10s ease-in-out infinite alternate;
+    opacity: 0.25;
   }
 
   .animate-border-glow {
-    animation: border-glow 4s ease-in-out infinite alternate;
+    border-color: rgba(163, 230, 53, 0.22);
   }
 
   .animate-overlay-breathe {
-    animation: overlay-breathe 5s ease-in-out infinite alternate;
+    opacity: 0.9;
   }
 
   .animate-image-zoom {
-    animation: image-zoom 20s ease-in-out infinite alternate;
+    transform: scale(1.02);
   }
 
   .animate-page-fade-in {
-    animation: page-fade-in 0.4s ease-out forwards;
+    animation: page-fade-in 0.3s ease-out forwards;
   }
 }
 
@@ -111,46 +99,6 @@ body {
   }
   50% {
     transform: translateY(-8px);
-  }
-}
-
-@keyframes bg-glow {
-  0% {
-    opacity: 0.25;
-    filter: brightness(0.9) saturate(1);
-  }
-  100% {
-    opacity: 0.45;
-    filter: brightness(1.1) saturate(1.2);
-  }
-}
-
-@keyframes border-glow {
-  0% {
-    border-color: rgba(163, 230, 53, 0.1);
-  }
-  100% {
-    border-color: rgba(163, 230, 53, 0.3);
-  }
-}
-
-@keyframes overlay-breathe {
-  0% {
-    opacity: 0.8;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes image-zoom {
-  0% {
-    transform: scale(1);
-    will-change: transform;
-  }
-  100% {
-    transform: scale(1.08);
-    will-change: transform;
   }
 }
 
@@ -182,7 +130,15 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .logo-track {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .logo-track,
+  .animate-glow-pulse,
+  .animate-float,
+  .animate-float-slow,
+  .animate-page-fade-in {
     animation: none;
   }
 }

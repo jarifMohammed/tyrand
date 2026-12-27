@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import FadeIn from "./motion/FadeIn";
 import { trustedCompaniesCount } from "@/data/site-stats";
 
 const brands = [
@@ -60,19 +59,19 @@ function LogoItem({
         target="_blank"
         rel="noopener noreferrer"
         tabIndex={hidden ? -1 : undefined}
-        className="flex flex-col items-center justify-center gap-4 transition-transform duration-300 hover:scale-105"
+        className="flex items-center gap-3.5 opacity-80 transition-opacity hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
       >
         <Image
           src={logo.logo}
           alt={hidden ? "" : `${logo.name} logo`}
-          width={140}
-          height={48}
+          width={120}
+          height={40}
           unoptimized={logo.logo.endsWith(".svg")}
-          className="h-16 w-auto max-w-[180px] object-contain"
+          className="h-9 w-auto max-w-[130px] object-contain"
           loading="lazy"
           quality={60}
         />
-        <span className="whitespace-nowrap text-xs font-medium text-neutral-300">
+        <span className="whitespace-nowrap text-sm font-medium text-neutral-300">
           {logo.name}
         </span>
       </a>
@@ -89,44 +88,32 @@ export default function TrustedCompanies() {
     <section
       id="trusted-companies"
       aria-label={headingLabel}
-      className="w-full text-center"
+      className="border-b border-neutral-800/80 bg-[#0D0D0D]"
     >
-      <div className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
-        <div className="relative flex flex-col items-center border-x border-b border-neutral-800 bg-neutral-900/20 py-10">
-          {/* Badge */}
-          <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
-            <FadeIn>
-              <div className="flex items-center justify-center whitespace-nowrap rounded-full border border-neutral-800 bg-[#111111] px-6 py-2.5 text-center">
-                <span className="text-sm font-medium text-white">
-                  {headingLabel}
-                </span>
-              </div>
-            </FadeIn>
-          </div>
+      <div className="mx-auto max-w-[1760px] px-4 py-7 sm:px-8 lg:px-12 xl:px-16">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm font-medium text-neutral-400">{headingLabel}</p>
+          <Link
+            href="/case-studies"
+            className="text-sm font-medium text-lime-400 transition-colors hover:text-lime-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
+          >
+            Read all 8 case studies
+          </Link>
+        </div>
 
-          {/* Marquee: rendered once visibly and once aria-hidden for seamless CSS loop */}
-          <div className="logo-strip relative mt-4 flex h-36 items-center [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-            <div className="logo-track">
-              <ul>
-                {brands.map((brand) => (
-                  <LogoItem key={brand.name} logo={brand} />
-                ))}
-              </ul>
-              <ul aria-hidden="true">
-                {brands.map((brand) => (
-                  <LogoItem key={`${brand.name}-dup`} logo={brand} hidden />
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="mt-4 flex justify-center">
-            <Link
-              href="/case-studies"
-              className="border border-neutral-800 bg-[#111111] px-5 py-2 text-xs font-medium text-neutral-300 transition hover:border-lime-400 hover:text-lime-400"
-            >
-              Read case studies
-            </Link>
+        {/* Marquee: rendered once visibly and once aria-hidden for seamless CSS loop */}
+        <div className="logo-strip relative flex h-14 items-center [mask-image:_linear-gradient(to_right,transparent_0,_black_96px,_black_calc(100%-96px),transparent_100%)]">
+          <div className="logo-track">
+            <ul>
+              {brands.map((brand) => (
+                <LogoItem key={brand.name} logo={brand} />
+              ))}
+            </ul>
+            <ul aria-hidden="true">
+              {brands.map((brand) => (
+                <LogoItem key={`${brand.name}-dup`} logo={brand} hidden />
+              ))}
+            </ul>
           </div>
         </div>
       </div>

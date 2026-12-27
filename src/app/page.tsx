@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Hero from "./_components/Hero";
 import TrustedCompanies from "./_components/Tag";
 import Services from "./_components/Services";
-import WhyChoose from "./_components/WhyChoose";
+import FeaturedWork from "./_components/FeaturedWork";
 import FAQ from "./_components/FAQ";
 import CTA from "./_components/CTA";
 import { homeFaqs } from "@/data/faqs/home";
@@ -42,7 +42,7 @@ export default function page() {
       <Hero />
       <TrustedCompanies />
       <Services />
-      <WhyChoose />
+      <FeaturedWork />
       <FAQ />
       <CTA />
     </main>

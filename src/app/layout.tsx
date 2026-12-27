@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
@@ -28,6 +28,11 @@ const playfair = Playfair_Display({
 const defaultTitle = "Tyrand | AI Automation & Custom Software Agency, Helsinki";
 const defaultDescription =
   "Custom AI agents, CRM and SaaS platforms built in Helsinki for startups and scale-ups. 8 shipped case studies, NDA from day one. Get a project estimate.";
+
+export const viewport: Viewport = {
+  themeColor: "#080808",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -112,7 +117,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" style={{ colorScheme: "dark" }}>
       <head>
         <link rel="dns-prefetch" href="https://images.unsplash.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

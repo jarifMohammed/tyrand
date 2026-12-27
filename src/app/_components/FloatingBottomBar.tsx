@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Briefcase, FolderKanban, Sparkles } from "lucide-react";
+import { ArrowRight, Briefcase, FolderKanban } from "lucide-react";
 
 export default function FloatingBottomBar() {
   const pathname = usePathname();
@@ -58,27 +58,26 @@ export default function FloatingBottomBar() {
 
             <Link
               href="/case-studies"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-neutral-800 bg-neutral-900/80 px-3 py-2.5 text-xs font-medium text-neutral-200 transition hover:border-lime-400 hover:text-lime-400 sm:px-5 sm:py-3 sm:text-sm"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-neutral-800 bg-neutral-900/80 px-3 py-2.5 text-xs font-medium text-neutral-200 transition-colors hover:border-lime-400 hover:text-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 sm:px-5 sm:py-3 sm:text-sm"
             >
-              <Briefcase className="hidden h-4 w-4 sm:block" />
+              <Briefcase aria-hidden="true" className="hidden h-4 w-4 sm:block" />
               <span>Case Studies</span>
             </Link>
 
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-neutral-800 bg-neutral-900/80 px-3 py-2.5 text-xs font-medium text-neutral-200 transition hover:border-lime-400 hover:text-lime-400 sm:px-5 sm:py-3 sm:text-sm"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap border border-neutral-800 bg-neutral-900/80 px-3 py-2.5 text-xs font-medium text-neutral-200 transition-colors hover:border-lime-400 hover:text-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 sm:px-5 sm:py-3 sm:text-sm"
             >
-              <FolderKanban className="hidden h-4 w-4 sm:block" />
+              <FolderKanban aria-hidden="true" className="hidden h-4 w-4 sm:block" />
               <span>Works</span>
             </Link>
 
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-1.5 whitespace-nowrap bg-lime-400 px-4 py-2.5 text-xs font-semibold text-neutral-950 transition-all duration-300 hover:bg-lime-300 hover:shadow-[0_0_28px_rgba(163,230,53,0.45)] sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
+              className="group inline-flex items-center gap-1.5 whitespace-nowrap bg-lime-400 px-4 py-2.5 text-xs font-semibold text-neutral-950 transition-colors duration-200 hover:bg-lime-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               <span>Contact Us</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </Link>
           </div>
         </motion.aside>

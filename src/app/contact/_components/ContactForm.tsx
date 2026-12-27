@@ -61,7 +61,6 @@ export default function ContactForm() {
       const data = await res.json();
 
       if (data.success) {
-        // Track production conversion event in GA4
         trackLead({
           formName: "Agency Contact Inquiry",
           budget: formData.budget,
@@ -77,11 +76,11 @@ export default function ContactForm() {
           message: "",
         });
       } else {
-        setSubmitMessage("Something went wrong. Please try again.");
+        setSubmitMessage("Could not send your message. Please verify your details and try again.");
       }
     } catch (error) {
       console.error(error);
-      setSubmitMessage("Something went wrong. Please try again.");
+      setSubmitMessage("Network error while sending. Please email info.tyrand@gmail.com directly.");
     } finally {
       setIsSubmitting(false);
     }
@@ -90,39 +89,52 @@ export default function ContactForm() {
   return (
     <section className="border border-neutral-800 py-10 sm:py-16 md:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <form onSubmit={handleSubmit} className="space-y-10 border border-neutral-800 p-10">
+        <form onSubmit={handleSubmit} className="space-y-10 border border-neutral-800 p-6 sm:p-10">
           {/* Name & Email */}
-          <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+          <StaggerContainer staggerDelay={0.08} className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             <StaggerItem>
-              <div className="border border-neutral-800 bg-neutral-800/50 p-8">
-                <label className="mb-5 block font-heading text-xl font-normal tracking-tight text-white">
+              <div className="border border-neutral-800 bg-neutral-900/50 p-6 sm:p-8">
+                <label
+                  htmlFor="contact-full-name"
+                  className="mb-4 block font-heading text-xl font-normal tracking-tight text-white"
+                >
                   Full Name
                 </label>
 
                 <input
+                  id="contact-full-name"
+                  name="fullName"
                   type="text"
-                  placeholder="Type here"
+                  autoComplete="name"
+                  placeholder="Alex Rivera…"
                   required
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                  className="w-full border-b border-zinc-800 bg-transparent pb-3 text-lg text-white outline-none placeholder:text-stone-500"
+                  className="w-full border-b border-zinc-700 bg-transparent pb-3 text-lg text-white placeholder:text-stone-500 focus-visible:border-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40"
                 />
               </div>
             </StaggerItem>
 
             <StaggerItem>
-              <div className="border border-neutral-800 bg-neutral-800/50 p-8">
-                <label className="mb-5 block font-heading text-xl font-normal tracking-tight text-white">
+              <div className="border border-neutral-800 bg-neutral-900/50 p-6 sm:p-8">
+                <label
+                  htmlFor="contact-email"
+                  className="mb-4 block font-heading text-xl font-normal tracking-tight text-white"
+                >
                   Email
                 </label>
 
                 <input
+                  id="contact-email"
+                  name="email"
                   type="email"
-                  placeholder="Type here"
+                  autoComplete="email"
+                  spellCheck={false}
+                  placeholder="alex@company.com…"
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full border-b border-zinc-800 bg-transparent pb-3 text-lg text-white outline-none placeholder:text-stone-500"
+                  className="w-full border-b border-zinc-700 bg-transparent pb-3 text-lg text-white placeholder:text-stone-500 focus-visible:border-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40"
                 />
               </div>
             </StaggerItem>
@@ -130,17 +142,17 @@ export default function ContactForm() {
 
           {/* Contact Reason */}
           <FadeIn delay={0.1}>
-            <div className="border border-neutral-800 bg-neutral-800/50 p-10">
-              <h3 className="mb-8 font-heading text-xl font-normal tracking-tight text-white">
+            <div className="border border-neutral-800 bg-neutral-900/50 p-6 sm:p-10">
+              <h2 className="mb-8 font-heading text-xl font-normal tracking-tight text-white">
                 Why are you contacting us?
-              </h3>
+              </h2>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 {contactReasonsOptions.map((reason) => (
-                  <label key={reason} className="flex items-center gap-3 text-lg text-white">
+                  <label key={reason} className="flex cursor-pointer items-center gap-3 text-lg text-white">
                     <input
                       type="checkbox"
-                      className="h-5 w-5 accent-lime-400"
+                      className="h-5 w-5 accent-lime-400 focus-visible:ring-2 focus-visible:ring-lime-400"
                       checked={formData.contactReasons.includes(reason)}
                       onChange={() => handleCheckboxChange(reason)}
                     />
@@ -153,28 +165,33 @@ export default function ContactForm() {
 
           {/* Budget */}
           <FadeIn delay={0.15}>
-            <div className="border border-neutral-800 bg-neutral-800/50 p-10">
-              <h3 className="font-heading text-xl font-normal tracking-tight text-white">
+            <div className="border border-neutral-800 bg-neutral-900/50 p-6 sm:p-10">
+              <label
+                htmlFor="contact-budget"
+                className="block font-heading text-xl font-normal tracking-tight text-white"
+              >
                 Your Budget
-              </h3>
+              </label>
 
-              <p className="mt-3 text-lg text-neutral-200">
+              <p className="mt-3 text-lg text-neutral-300">
                 Slide to indicate your budget range.
               </p>
 
               <div className="mt-8">
                 <input
+                  id="contact-budget"
+                  name="budget"
                   type="range"
                   min="1000"
                   max="5000"
                   value={formData.budget}
                   onChange={(e) => setFormData({ ...formData, budget: Number(e.target.value) })}
-                  className="h-2 w-full cursor-pointer accent-lime-400"
+                  className="h-2 w-full cursor-pointer accent-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
                 />
 
-                <div className="mt-3 flex justify-between text-white">
+                <div className="mt-3 flex justify-between text-white tabular-nums">
                   <span>$1,000</span>
-                  <span>${formData.budget}</span>
+                  <span>${formData.budget.toLocaleString()}</span>
                   <span>$5,000</span>
                 </div>
               </div>
@@ -183,18 +200,23 @@ export default function ContactForm() {
 
           {/* Message */}
           <FadeIn delay={0.2}>
-            <div className="border border-neutral-800 bg-neutral-800/50 p-10">
-              <label className="mb-5 block font-heading text-xl font-normal tracking-tight text-white">
+            <div className="border border-neutral-800 bg-neutral-900/50 p-6 sm:p-10">
+              <label
+                htmlFor="contact-message"
+                className="mb-4 block font-heading text-xl font-normal tracking-tight text-white"
+              >
                 Your Message
               </label>
 
               <textarea
+                id="contact-message"
+                name="message"
                 rows={6}
-                placeholder="Type here"
+                placeholder="Tell us what you're building and your target launch…"
                 required
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full resize-none border-b border-zinc-800 bg-transparent text-lg text-white outline-none placeholder:text-stone-500"
+                className="w-full resize-none border-b border-zinc-700 bg-transparent text-lg text-white placeholder:text-stone-500 focus-visible:border-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400/40"
               />
             </div>
           </FadeIn>
@@ -205,15 +227,17 @@ export default function ContactForm() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-lime-400 px-11 py-4 text-lg font-medium text-zinc-900 transition hover:bg-lime-300 disabled:opacity-50"
+                className="bg-lime-400 px-11 py-4 text-lg font-medium text-zinc-900 transition-colors hover:bg-lime-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#080808] disabled:opacity-50"
               >
-                {isSubmitting ? "Submitting..." : "Submit"}
+                {isSubmitting ? "Submitting…" : "Send Inquiry"}
               </button>
             </MagneticButton>
           </FadeIn>
 
           {submitMessage && (
-            <p className="text-lg text-lime-400">{submitMessage}</p>
+            <p aria-live="polite" className="text-lg text-lime-400">
+              {submitMessage}
+            </p>
           )}
         </form>
       </div>

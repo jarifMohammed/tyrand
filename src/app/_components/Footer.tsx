@@ -39,7 +39,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-neutral-800 bg-[#0A0A0A]">
       {/* Main Footer Grid */}
-      <div className="mx-4 py-10 sm:mx-6 sm:py-16 md:mx-10 lg:mx-20 xl:mx-36">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-10">
         <StaggerContainer
           staggerDelay={0.05}
           className="grid grid-cols-1 gap-10 md:grid-cols-2 xl:grid-cols-5"
@@ -185,7 +185,7 @@ export default function Footer() {
 
       {/* Bottom Utility Bar */}
       <div className="border-t border-neutral-800 bg-[#080808]">
-        <div className="mx-4 flex flex-col items-center justify-between gap-4 py-6 sm:mx-6 md:mx-10 md:flex-row lg:mx-20 xl:mx-36">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-6 sm:px-6 md:flex-row lg:px-10">
           <p className="text-xs text-neutral-500">
             &copy; {currentYear} Tyrand. All rights reserved.
           </p>
@@ -200,15 +200,14 @@ export default function Footer() {
             </Link>
           </div>
 
-          <MagneticButton>
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-neutral-500 transition-all duration-300 hover:border-lime-400 hover:text-lime-400"
-              aria-label="Back to top"
-            >
-              <ArrowUp className="h-4 w-4" />
-            </button>
-          </MagneticButton>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-neutral-800 text-neutral-500 transition-[border-color,color] duration-300 hover:border-lime-400 hover:text-lime-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-400"
+            aria-label="Back to top"
+          >
+            <ArrowUp aria-hidden="true" className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </footer>

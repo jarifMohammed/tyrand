@@ -26,17 +26,13 @@ export default function TextReveal({
     <div ref={ref} className={className}>
       <Tag className="inline">
         {words.map((word, i) => (
-          <span key={i} className="inline-block overflow-hidden">
+          <span key={i} className="inline-block overflow-hidden py-[0.08em] -my-[0.08em]">
             <motion.span
-              initial={{ opacity: 0, y: 24 }}
-              animate={
-                isInView
-                  ? { opacity: 1, y: 0 }
-                  : { opacity: 0, y: 24 }
-              }
+              initial={{ opacity: 0, y: 18 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
               transition={{
-                duration: 0.6,
-                delay: delay + i * 0.06,
+                duration: 0.45,
+                delay: delay + i * 0.04,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="inline-block"
