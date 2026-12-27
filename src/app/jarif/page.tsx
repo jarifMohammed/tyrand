@@ -183,22 +183,6 @@ export default function JarifPage() {
         </div>
       </header>
 
-      {/* Key Metrics */}
-      <section aria-label="Engineering metrics" className="mx-4 sm:mx-6 md:mx-10 lg:mx-20 xl:mx-36">
-        <dl className="grid grid-cols-2 divide-x divide-y divide-neutral-800 border-x border-b border-neutral-800 bg-[#0F0F0F] md:grid-cols-4 md:divide-y-0">
-          {jarifProfile.metrics.map((m) => (
-            <div key={m.label} className="px-5 py-6 sm:px-8 sm:py-8">
-              <dd className="font-heading text-2xl font-normal text-lime-400 sm:text-3xl">
-                {m.value}
-              </dd>
-              <dt className="mt-1.5 text-xs font-medium text-neutral-400 sm:text-sm">
-                {m.label}
-              </dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* Chronological Timeline: Experience + Education + Projects */}
       <section
         aria-label="Work experience"

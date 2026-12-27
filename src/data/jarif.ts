@@ -34,12 +34,6 @@ export const jarifProfile = {
   github: "https://github.com/jarifMohammed",
   summary:
     "Backend-focused Full Stack Software Engineer with 2+ years of experience building production platforms and client systems using Go, Node.js, TypeScript, and Next.js. Owned backend architecture end to end from API design and event-driven systems to AWS deployment and monitoring for a platform serving 400+ vendors, 12K+ customers, and $500,000+ in annual transactions.",
-  metrics: [
-    { value: "2+ Years", label: "Production Engineering" },
-    { value: "$500K+", label: "Annual Transactions" },
-    { value: "400+ / 12K+", label: "Vendors & Customers" },
-    { value: "10K+ req/sec", label: "Load-Tested Systems" },
-  ],
 };
 
 export const jarifExperiences: JarifExperience[] = [
